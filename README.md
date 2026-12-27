@@ -1,1 +1,1 @@
-# L-gica-Visual
+# Logica-Visual
