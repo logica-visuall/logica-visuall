@@ -537,5 +537,323 @@ const lessons = [
       { q: 'Soma de (2, 4, 6)?', a: '12' }
     ],
     simType: 'none'
+  },
+  {
+    id: 'mmc-mdc',
+    track: 'base',
+    badge: 'MMC • MDC',
+    title: 'MMC e MDC: quando usar cada um',
+    desc: 'Fatore junto uma vez só e descubra múltiplos comuns ou maior divisor.',
+    keywords: 'mmc mdc minimo multiplo comum maximo divisor fatoracao primos',
+    summary5s: '<strong>MMC</strong> junta na frente (ex.: frações e encontros). <strong>MDC</strong> divide em partes iguais do maior tamanho possível.',
+    formulaHtml: `<span class="text-emerald-600">MMC</span> (multiplica tudo) &nbsp;|&nbsp; <span class="text-blue-600">MDC</span> (só quem divide todos)`,
+    legend: 'Fatoração simultânea economiza tempo na prova',
+    diagramHtml: `
+      <div class="max-w-md mx-auto grid grid-cols-2 gap-3 text-center text-xs bg-white p-4 rounded-xl border border-slate-200">
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+          <div class="font-bold text-emeraldBrand mb-1">MMC (12 e 18)</div>
+          <div class="font-mono text-navy">2² × 3² = 36</div>
+          <div class="text-slate-600 mt-1">Ex.: reencontro de ônibus</div>
+        </div>
+        <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
+          <div class="font-bold text-blue-600 mb-1">MDC (12 e 18)</div>
+          <div class="font-mono text-navy">2 × 3 = 6</div>
+          <div class="text-slate-600 mt-1">Ex.: maior pedaço igual</div>
+        </div>
+      </div>`,
+    examples: [
+      { q: 'MMC(6, 8)', steps: ['Múltiplos de 6: 6, 12, 18, 24...', 'Múltiplos de 8: 8, 16, 24...'], a: '24' },
+      { q: 'MDC(12, 18)', steps: ['Divisores comuns: 1, 2, 3, 6'], a: '6' },
+      { q: 'Fração 1/6 + 1/4', steps: ['Usa MMC(6, 4) = 12 para igualar embaixo'], a: '5/12' }
+    ],
+    shortcuts: [
+      'Pediu "menor tempo/encontro junto" → MMC.',
+      'Pediu "maior tamanho igual / sem sobra" → MDC.',
+      'Números primos entre si (ex.: 4 e 9) → MDC = 1 e MMC = 4×9.'
+    ],
+    quizzes: [
+      { q: 'Qual o MMC de 4 e 6?', a: '12' },
+      { q: 'Qual o MDC de 15 e 20?', a: '5' },
+      { q: 'Qual usa para somar frações de bases diferentes?', a: 'MMC' }
+    ],
+    simType: 'none'
+  },
+  {
+    id: 'decimais-dizimas',
+    track: 'base',
+    badge: '0,333... = ⅓',
+    title: 'Números decimais e dízimas periódicas',
+    desc: 'Vírgula alinhada, multiplicação por 10/100 e como voltar para fração.',
+    keywords: 'decimal decimais virgula dizima periodica geratriz',
+    summary5s: 'Na soma e subtração, <strong>vírgula embaixo de vírgula</strong>. Na multiplicação, conte as casas decimais e devolva no final.',
+    formulaHtml: `0,<span class="text-emerald-600 font-bold">3</span>33... = <span class="frac text-blue-600"><span>1</span><span>3</span></span> &nbsp;|&nbsp; 0,25 = <span class="frac text-indigo-600"><span>1</span><span>4</span></span>`,
+    legend: 'Período = bloco que repete infinitamente',
+    diagramHtml: `
+      <div class="max-w-md mx-auto font-mono text-sm bg-white p-4 rounded-xl border border-slate-200 text-center space-y-1">
+        <div class="text-xs font-sans text-slate-400">ATALHO DE DÍZIMA SIMPLES</div>
+        <div>0,777... → <span class="frac text-emeraldBrand"><span>7</span><span>9</span></span></div>
+        <div>0,1212... → <span class="frac text-blue-600"><span>12</span><span>99</span></span> = <span class="frac text-navy"><span>4</span><span>33</span></span></div>
+      </div>`,
+    examples: [
+      { q: '1,25 + 0,8', steps: ['Alinha vírgula: 1,25 + 0,80'], a: '2,05' },
+      { q: '0,4 × 0,3', steps: ['4 × 3 = 12', 'Soma 1 + 1 = 2 casas decimais'], a: '0,12' },
+      { q: 'Fraçao geratriz de 0,555...', steps: ['Um algarismo repetindo → 5/9'], a: '5/9' }
+    ],
+    shortcuts: [
+      'Complete com zeros à direita para não errar conta com vírgula.',
+      'Multiplicar por 100 anda 2 casas para a direita.',
+      'Dízima simples com 1 dígito repetindo: coloque sobre 9.'
+    ],
+    quizzes: [
+      { q: 'Quanto é 2,5 − 0,75?', a: '1,75' },
+      { q: '0,5 em fração irredutível?', a: '1/2' },
+      { q: 'Quanto é 0,2 × 0,5?', a: '0,1 (0,10)' }
+    ],
+    simType: 'none'
+  },
+  {
+    id: 'razao-proporcao',
+    track: 'base',
+    badge: 'a/b = c/d',
+    title: 'Razão e proporção',
+    desc: 'Comparação por divisão, escala de mapa e propriedade fundamental.',
+    keywords: 'razao proporcao escala densidade velocidade media',
+    summary5s: '<strong>Razão</strong> é uma divisão entre duas grandezas. <strong>Proporção</strong> é quando duas razões são iguais (produto dos meios = extremos).',
+    formulaHtml: `<span class="frac text-blue-600"><span>a</span><span>b</span></span> = <span class="frac text-emerald-600"><span>c</span><span>d</span></span> → a·d = b·c`,
+    legend: 'Atenção às unidades antes de dividir',
+    examples: [
+      { q: '180 km em 3 h (velocidade média)', steps: ['Razão distância / tempo: 180 / 3'], a: '60 km/h' },
+      { q: 'Escala 1 : 1000 → 2 cm no mapa', steps: ['2 × 1000 = 2000 cm'], a: '20 m' },
+      { q: 'x/6 = 2/3', steps: ['3x = 12 → x = 4'], a: '4' }
+    ],
+    shortcuts: [
+      'Em escala, 1 : k significa 1 unidade no desenho = k na realidade.',
+      'Converta tudo para a mesma unidade antes de montar a razão.',
+      'Multiplique em cruz para achar termo faltante na proporção.'
+    ],
+    quizzes: [
+      { q: 'Razão de 12 para 4?', a: '3' },
+      { q: 'Se x/5 = 4/10, quanto vale x?', a: '2' },
+      { q: 'Densidade: 500 g em 250 cm³?', a: '2 g/cm³' }
+    ],
+    simType: 'none'
+  },
+  {
+    id: 'areas-planas',
+    track: 'base',
+    badge: 'A = b·h',
+    title: 'Áreas de figuras planas',
+    desc: 'Retângulo, triângulo, trapézio e círculo com desenho direto.',
+    keywords: 'area areas geometria plana triangulo trapezio circulo pi raio',
+    summary5s: 'Área mede o <strong>espaço por dentro</strong>. Triângulo é metade do retângulo; círculo usa <span class="text-blue-600 font-bold">πr²</span>.',
+    formulaHtml: `Triângulo: <span class="frac text-emerald-600"><span>b · h</span><span>2</span></span> &nbsp;|&nbsp; Círculo: <span class="text-blue-600">πr²</span>`,
+    legend: 'Altura (h) sempre faz 90° com a base (b)',
+    diagramHtml: `
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+        <svg class="w-48 h-32 shrink-0" viewBox="0 0 220 130" fill="none" aria-label="Triângulo e círculo">
+          <polygon points="15,110 115,110 55,25" fill="#009E7A" fill-opacity="0.15" stroke="#211D47" stroke-width="2.5"/>
+          <line x1="55" y1="25" x2="55" y2="110" stroke="#FF6B6B" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="60" y="72" fill="#FF6B6B" font-size="12" font-weight="bold">h</text>
+          <circle cx="170" cy="70" r="36" fill="#211D47" fill-opacity="0.08" stroke="#211D47" stroke-width="2.5"/>
+          <line x1="170" y1="70" x2="206" y2="70" stroke="#009E7A" stroke-width="2.5"/>
+          <text x="182" y="64" fill="#009E7A" font-size="12" font-weight="bold">r</text>
+        </svg>
+        <div class="text-sm text-slate-700 space-y-1 max-w-xs">
+          <p><strong>Trapézio:</strong> <span class="frac"><span>(B + b) · h</span><span>2</span></span></p>
+          <p><strong>Retângulo:</strong> base × altura.</p>
+        </div>
+      </div>`,
+    examples: [
+      { q: 'Triângulo: base 10, altura 6', steps: ['(10 × 6) / 2 = 60 / 2'], a: '30' },
+      { q: 'Círculo de raio 3 (use π)', steps: ['π × 3²'], a: '9π' },
+      { q: 'Quadrado de lado 7', steps: ['7 × 7'], a: '49' }
+    ],
+    shortcuts: [
+      'Lado inclinado NÃO é altura.',
+      'Diâmetro = 2 × raio (cuidado para não jogar o diâmetro direto em πr²).',
+      'Unidade de área sempre leva quadrado (cm², m²).'
+    ],
+    quizzes: [
+      { q: 'Área de retângulo 8 × 5?', a: '40' },
+      { q: 'Área de triângulo base 6 e altura 4?', a: '12' },
+      { q: 'Se o diâmetro é 10, qual o raio?', a: '5' }
+    ],
+    simType: 'none'
+  },
+  {
+    id: 'angulos-paralelas',
+    track: 'base',
+    badge: '180° • OPV',
+    title: 'Ângulos e retas paralelas',
+    desc: 'Opostos pelo vértice, suplementares e cortes por transversal.',
+    keywords: 'angulos paralelas transversal opostos pelo vertice suplementares alternos',
+    summary5s: 'Ângulos <strong>OPV</strong> são iguais. Em retas paralelas cortadas por transversal, só existem <strong>dois valores</strong> (o agudo e o obtuso) que somam 180°.',
+    formulaHtml: `Suplementares: α + β = <span class="text-emerald-600">180°</span> &nbsp;|&nbsp; OPV: iguais`,
+    legend: 'Reto = 90° • Raso = 180° • Volta completa = 360°',
+    diagramHtml: `
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+        <svg class="w-48 h-32 shrink-0" viewBox="0 0 220 130" fill="none" aria-label="Paralelas cortadas por transversal">
+          <line x1="20" y1="38" x2="200" y2="38" stroke="#211D47" stroke-width="3"/>
+          <line x1="20" y1="92" x2="200" y2="92" stroke="#211D47" stroke-width="3"/>
+          <line x1="65" y1="12" x2="155" y2="118" stroke="#009E7A" stroke-width="3"/>
+          <text x="108" y="32" fill="#FF6B6B" font-size="13" font-weight="bold">α</text>
+          <text x="115" y="108" fill="#FF6B6B" font-size="13" font-weight="bold">α</text>
+        </svg>
+        <div class="text-sm text-slate-700 space-y-1 max-w-xs">
+          <p><strong>Alternos internos</strong> são iguais (fazem o "Z").</p>
+          <p><strong>Colaterais internos</strong> somam 180°.</p>
+        </div>
+      </div>`,
+    examples: [
+      { q: 'Complemento de 35°', steps: ['90° − 35°'], a: '55°' },
+      { q: 'Suplemento de 120°', steps: ['180° − 120°'], a: '60°' },
+      { q: 'Dois ângulos internos de um triângulo: 50° e 70°', steps: ['180° − (50° + 70°)'], a: '60°' }
+    ],
+    shortcuts: [
+      'Complementar = 90°; Suplementar = 180°.',
+      'Soma dos ângulos internos de qualquer triângulo = 180°.',
+      'Na dúvida entre dois ângulos em paralelas: ou são iguais ou somam 180°.'
+    ],
+    quizzes: [
+      { q: 'Suplemento de 100°?', a: '80°' },
+      { q: 'Complemento de 60°?', a: '30°' },
+      { q: '3º ângulo de triângulo com 40° e 90°?', a: '50°' }
+    ],
+    simType: 'none'
+  },
+  {
+    id: 'pg',
+    track: 'adv',
+    badge: 'aₙ = a₁ · qⁿ⁻¹',
+    title: 'Progressão geométrica (PG)',
+    desc: 'Multiplica sempre pelo mesmo número (a razão q).',
+    keywords: 'pg progressao geometrica razao termo geral sequencia exponencial',
+    summary5s: 'Cada termo nasce multiplicando por <span class="text-blue-600 font-bold">q</span>. Para achar q, divida um termo pelo anterior.',
+    formulaHtml: `aₙ = <span class="text-emerald-600">a₁</span> · <span class="text-blue-600">q</span><sup class="text-navy">n−1</sup>`,
+    legend: 'q = a₂ / a₁ • q > 1 cresce • 0 < q < 1 diminui',
+    examples: [
+      { q: 'PG (2, 6, 18, ...): qual q?', steps: ['6 ÷ 2'], a: '3' },
+      { q: '4º termo de (3, 6, 12, ...)', steps: ['3 · 2³ = 3 · 8'], a: '24' },
+      { q: 'PG (100, 50, 25, ...): tipo?', steps: ['q = 0,5 (entre 0 e 1)'], a: 'Decrescente' }
+    ],
+    shortcuts: [
+      'q negativo alterna os sinais (+, −, +, −).',
+      'PG infinita com −1 < q < 1 tem soma finita: S = a₁ / (1 − q).',
+      'Sempre confira o expoente: é n − 1, não n.'
+    ],
+    quizzes: [
+      { q: 'Razão de (5, 15, 45, ...)?', a: '3' },
+      { q: 'Próximo termo de (1, 4, 16, ...)?', a: '64' },
+      { q: '3º termo com a₁ = 2 e q = 5?', a: '50' }
+    ],
+    simType: 'none'
+  },
+  {
+    id: 'funcao-exponencial',
+    track: 'adv',
+    badge: 'f(x) = aˣ',
+    title: 'Função exponencial',
+    desc: 'O x vai para o expoente — crescimento explosivo ou decaimento.',
+    keywords: 'funcao exponencial crescimento decaimento base equacao exponencial',
+    summary5s: 'Quando a variável está no <strong>expoente</strong>, o resultado explode rápido. Se <span class="text-blue-600 font-bold">a &gt; 1</span> cresce; se <span class="text-coral font-bold">0 &lt; a &lt; 1</span> cai.',
+    formulaHtml: `f(x) = <span class="text-blue-600">a</span><sup class="text-emerald-600">x</sup> &nbsp;|&nbsp; a<sup>u</sup> = a<sup>v</sup> → u = v`,
+    legend: 'Igualou as bases? Corte-as e resolva os expoentes',
+    examples: [
+      { q: '2ˣ = 32', steps: ['32 = 2⁵ → x = 5'], a: 'x = 5' },
+      { q: 'f(x) = 3ˣ → f(0)', steps: ['3⁰'], a: '1' },
+      { q: 'f(x) = (0,5)ˣ cresce ou cai?', steps: ['0 < 0,5 < 1'], a: 'Decrescente' }
+    ],
+    shortcuts: [
+      'Toda função exponencial passa por (0, 1).',
+      'Imagem é sempre positiva (f(x) > 0).',
+      'Fatore tudo na mesma base antes de igualar expoentes.'
+    ],
+    quizzes: [
+      { q: 'Resolva: 5ˣ = 25', a: 'x = 2' },
+      { q: 'Quanto é 4⁰?', a: '1' },
+      { q: 'Em 2ˣ, dobrar x faz o quê? (ex.: 2² → 2³)', a: 'Multiplica por 2' }
+    ],
+    simType: 'none'
+  },
+  {
+    id: 'combinatoria',
+    track: 'adv',
+    badge: 'PFC • n!',
+    title: 'Análise combinatória (PFC e fatorial)',
+    desc: 'Conte possibilidades multiplicando etapas antes de decorar fórmula.',
+    keywords: 'combinatoria pfc principio multiplicativo fatorial permutacao arranjo combinacao',
+    summary5s: '<strong>Etapas independentes?</strong> Multiplique as opções de cada etapa (<strong>PFC</strong>). Ordem importa? Pense em fila; ordem não importa? Divida repetições.',
+    formulaHtml: `Total = <span class="text-blue-600">e₁</span> × <span class="text-emerald-600">e₂</span> × <span class="text-indigo-600">e₃</span> &nbsp;|&nbsp; 4! = 24`,
+    legend: '0! = 1 (por definição)',
+    examples: [
+      { q: '3 camisetas e 4 calças → looks', steps: ['3 × 4'], a: '12' },
+      { q: 'Quanto é 5!?', steps: ['5 × 4 × 3 × 2 × 1'], a: '120' },
+      { q: 'Senha de 2 dígitos (0–9) repetindo', steps: ['10 × 10'], a: '100' }
+    ],
+    shortcuts: [
+      'Desenhe "tracinhos" para cada vaga/etapa antes de multiplicar.',
+      'Na prova, leia se pode repetir elementos.',
+      '5! ÷ 3! = 5 × 4 = 20 (corte o que repete).'
+    ],
+    quizzes: [
+      { q: 'Quanto é 3!?', a: '6' },
+      { q: '2 caminhos de ida e 3 de volta?', a: '6' },
+      { q: 'Quanto é 0!?', a: '1' }
+    ],
+    simType: 'none'
+  },
+  {
+    id: 'probabilidade',
+    track: 'adv',
+    badge: 'P = fav / tot',
+    title: 'Probabilidade básica',
+    desc: 'O que você quer dividido por tudo que pode acontecer.',
+    keywords: 'probabilidade evento espaco amostral chance porcentagem dado moeda',
+    summary5s: 'Sempre fica entre <strong>0</strong> (impossível) e <strong>1</strong> (certo). Monte <span class="text-emerald-600 font-bold">o que serve</span> em cima e <span class="text-blue-600 font-bold">o total</span> embaixo.',
+    formulaHtml: `P(A) = <span class="frac text-emerald-600"><span>casos favoráveis</span><span>casos possíveis</span></span>`,
+    legend: 'Complementar: P(não A) = 1 − P(A)',
+    examples: [
+      { q: 'Tirar número par em um dado', steps: ['Pares: {2, 4, 6} = 3; Total = 6'], a: '<span class="frac"><span>1</span><span>2</span></span> (50%)' },
+      { q: 'Cara em uma moeda', steps: ['1 / 2'], a: '0,5' },
+      { q: 'Não tirar 6 em um dado', steps: ['1 − 1/6'], a: '<span class="frac"><span>5</span><span>6</span></span>' }
+    ],
+    shortcuts: [
+      'Evento "ou" (disjuntos) → soma; eventos "e" (independentes) → multiplica.',
+      'Se pedir "pelo menos um", calcule 1 − (nenhum).',
+      'Converta para % multiplicando por 100.'
+    ],
+    quizzes: [
+      { q: 'Probabilidade de tirar 7 em dado comum?', a: '0' },
+      { q: 'Tirar 3 em dado de 6 lados?', a: '1/6' },
+      { q: 'Se P(A) = 0,3, qual P(não A)?', a: '0,7' }
+    ],
+    simType: 'none'
+  },
+  {
+    id: 'estatistica',
+    track: 'adv',
+    badge: 'Média • Moda • Mediana',
+    title: 'Estatística: média, moda e mediana',
+    desc: 'Três jeitos de resumir uma lista de números sem cair em pegadinha.',
+    keywords: 'estatistica media aritmetica moda mediana rol',
+    summary5s: '<strong>Média</strong> soma e divide. <strong>Moda</strong> é quem mais aparece. <strong>Mediana</strong> é o meio — mas <strong>ordene antes</strong>!',
+    formulaHtml: `x̄ = <span class="frac text-blue-600"><span>soma</span><span>n</span></span> &nbsp;|&nbsp; Mo = mais frequente`,
+    legend: 'Mediana com quantidade par = média dos dois do meio',
+    examples: [
+      { q: 'Notas 6, 8, 10 → média', steps: ['(6 + 8 + 10) / 3 = 24 / 3'], a: '8' },
+      { q: 'Lista [7, 2, 5, 9, 5] → moda', steps: ['5 aparece duas vezes'], a: '5' },
+      { q: 'Lista [9, 1, 5] → mediana', steps: ['Ordena: 1, 5, 9 → meio é 5'], a: '5' }
+    ],
+    shortcuts: [
+      'Sem ordenar a lista, você quase sempre erra a mediana.',
+      'Pode haver mais de uma moda (bimodal) ou nenhuma.',
+      'Valor extremo puxa a média, mas mexe pouco na mediana.'
+    ],
+    quizzes: [
+      { q: 'Média de 4 e 10?', a: '7' },
+      { q: 'Moda de [2, 2, 3, 4, 4, 4]?', a: '4' },
+      { q: 'Mediana de [10, 2, 6]?', a: '6' }
+    ],
+    simType: 'none'
   }
 ];
