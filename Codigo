@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lógica Visual — Matemática sem enrolação</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#211D47',
+            emeraldBrand: '#009E7A',
+            coral: '#FF6B6B',
+            gold: '#F59E0B',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .quiz-answer { transition: all 0.2s ease; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; font-size: 10px !important; }
+      .print-sheet { box-shadow: none !important; border: 1px solid #cbd5e1 !important; margin: 0 !important; padding: 10px !important; }
+      .print-sheet h1 { font-size: 20px !important; margin-bottom: 4px !important; }
+      .print-sheet h2 { font-size: 13px !important; margin-bottom: 6px !important; }
+      .print-grid-3 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+      .print-avoid { break-inside: avoid !important; page-break-inside: avoid !important; }
+      @page { size: A4; margin: 8mm; }
+    }
+     
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Cabeçalho Minimalista -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <button onclick="goHome()" class="flex items-center gap-2.5 group focus:outline-none">
+        <!-- Logo SVG Lógica Visual -->
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Lógica Visual">
+          <path d="M50 18 A32 32 0 0 0 18 50 L50 50 Z" fill="#009E7A"/>
+          <path d="M50 18 A32 32 0 0 1 82 50 L50 50 Z" fill="#FF6B6B"/>
+          <path d="M18 50 A32 32 0 0 0 50 82 L50 50 Z" fill="#FF6B6B"/>
+          <path d="M50 82 A32 32 0 0 0 82 50 L50 50 Z" fill="#009E7A"/>
+          <path d="M22 68 Q50 92 78 68" stroke="#211D47" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <circle cx="22" cy="68" r="3.5" fill="#211D47"/>
+          <circle cx="78" cy="68" r="3.5" fill="#211D47"/>
+          <path d="M50 32 L32 82" stroke="#009E7A" stroke-width="6" stroke-linecap="round"/>
+          <path d="M50 32 L68 82" stroke="#009E7A" stroke-width="6" stroke-linecap="round"/>
+          <path d="M50 32 L32 82" stroke="#211D47" stroke-width="2" stroke-linecap="round"/>
+          <path d="M50 32 L68 82" stroke="#211D47" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="50" cy="46" r="14" fill="#FDE047" stroke="#211D47" stroke-width="3.5"/>
+          <rect x="44" y="59" width="12" height="8" rx="3" fill="#211D47"/>
+          <rect x="46" y="14" width="8" height="14" rx="4" fill="#211D47"/>
+          <path d="M74 22 H88 M81 15 V29" stroke="#FF6B6B" stroke-width="5" stroke-linecap="round"/>
+          <path d="M74 22 H88 M81 15 V29" stroke="#211D47" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="text-xl font-extrabold tracking-tight">
+          <span class="text-navy">Lógica</span> <span class="text-emeraldBrand">Visual</span>
+        </span>
+      </button>
+
+      <div class="flex items-center gap-2">
+                <button id="printBtn" onclick="handlePrintA4()" class="hidden px-3 py-2 text-sm font-semibold rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition">
+          Imprimir A4
+        </button>
+        <button onclick="focusDiscoverSearch()" class="px-4 py-2 text-sm font-semibold rounded-xl bg-navy text-white hover:opacity-90 transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+          Descubra
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8">
+
+    <!-- VIEW: HOME / DESCUBRA -->
+    <section id="homeView">
+      <div class="text-center max-w-2xl mx-auto mb-10 pt-2">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emeraldBrand border border-emerald-200 mb-4">
+          Estudo visual • 100% gratuito
+        </span>
+        <h1 class="text-4xl sm:text-5xl font-black text-navy tracking-tight mb-3">
+          Matemática sem enrolação.
+        </h1>
+        <p class="text-slate-600 text-base sm:text-lg mb-7">
+          Explicações visuais em menos de 1 minuto para destravar antes da prova.
+        </p>
+
+        <!-- Barra de Pesquisa -->
+        <div class="relative">
+          <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            oninput="filterTopics()"
+            placeholder="O que você quer entender hoje? Ex: porcentagem, fração, potência, log..."
+            class="w-full pl-12 pr-4 py-4 rounded-2xl border border-slate-300 bg-white shadow-sm text-base focus:outline-none focus:ring-2 focus:ring-emeraldBrand focus:border-emeraldBrand"
+          />
+        </div>
+      </div>
+
+      <!-- Trilha Base Forte -->
+      <div class="mb-10" id="trackBase">
+        <div class="mb-4">
+          <h2 class="text-xl font-bold text-navy">Trilha Base Forte (8º–9º ano)</h2>
+          <p class="text-sm text-slate-500">O alicerce para nunca mais travar em contas básicas.</p>
+        </div>
+        <div id="gridBase" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Trilha Avançada -->
+      <div class="mb-6" id="trackAdv">
+        <div class="mb-4">
+          <h2 class="text-xl font-bold text-navy">Trilha Avançada (Ensino Médio)</h2>
+          <p class="text-sm text-slate-500">Temas que caem muito em provas e vestibulares.</p>
+        </div>
+        <div id="gridAdv" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <p id="noResults" class="hidden text-center text-slate-500 py-10">
+        Nenhum tema encontrado para essa busca. Tente palavras como <strong>fração</strong>, <strong>porcentagem</strong>, <strong>raiz</strong> ou <strong>log</strong>.
+      </p>
+    </section>
+
+    <!-- VIEW: AULA -->
+    <section id="lessonView" class="hidden">
+      <div class="mb-5 no-print">
+        <button onclick="goHome()" class="text-sm font-semibold text-slate-600 hover:text-navy flex items-center gap-1.5">
+          ← Voltar para Descubra
+        </button>
+      </div>
+
+      <article id="lessonContent" class="print-sheet bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10"></article>
+
+      <!-- Navegação Anterior / Próximo -->
+      <div class="mt-6 flex flex-wrap justify-between gap-3 no-print">
+        <button id="prevLessonBtn" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50"></button>
+        <button id="nextLessonBtn" class="px-4 py-2.5 rounded-xl bg-navy text-white text-sm font-semibold hover:opacity-90"></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500 no-print">
+    <span class="font-bold text-navy">Lógica</span> <span class="font-bold text-emeraldBrand">Visual</span> — Explicações diretas para estudar sem travar.
+  </footer>
+
+  <script>
+    const lessons = [
+      {
+        id: 'potenciacao',
+        track: 'base',
+        badge: '2³ = 8',
+        title: 'Potenciação: como fazer',
+        desc: 'Base, expoente zero, número negativo e atalhos rápidos.',
+        keywords: 'potencia potenciacao expoente base quadrado cubo negativo zero',
+        summary5s: 'Multiplicar a <span class="text-blue-600 font-bold">base</span> por ela mesma o número de vezes que o <span class="text-emerald-600 font-bold">expoente</span> mandar.',
+        formulaHtml: `<span class="text-blue-600">2</span><sup class="text-emerald-600">3</sup> = <span class="text-blue-600">2</span> × <span class="text-blue-600">2</span> × <span class="text-blue-600">2</span> = <span class="text-indigo-600">8</span>`,
+        legend: 'Azul: Base (quem se repete) • Verde: Expoente (quantas vezes) • Roxo: Potência (resultado)',
+        examples: [
+          { q: '3⁴', steps: ['Repete o 3 quatro vezes: 3 × 3 × 3 × 3', '3 × 3 = 9 e 9 × 9 = 81'], a: '81' },
+          { q: '7⁰', steps: ['Regra de ouro: todo número diferente de zero elevado a 0 vale 1.'], a: '1' },
+          { q: '(-2)³', steps: ['(-2) × (-2) × (-2)', 'Sinal: (-) × (-) = (+), e (+) × (-) = (-)'], a: '-8' }
+        ],
+        shortcuts: [
+          'Expoente 0 → sempre dá 1 (desde que a base ≠ 0).',
+          'Base negativa com expoente par → positivo; ímpar → negativo.',
+          'Expoente negativo → inverte a fração e deixa o expoente positivo.'
+        ],
+        quizzes: [
+          { q: 'Quanto é 5²?', a: '25 (5 × 5)' },
+          { q: 'Quanto é (-3)²?', a: '9 (par dá positivo)' },
+          { q: 'Quanto é 10⁰?', a: '1' }
+        ],
+        simType: 'power'
+      },
+      {
+        id: 'radiciacao',
+        track: 'base',
+        badge: '√16 = 4',
+        title: 'Radiciação (raízes): como resolver',
+        desc: 'A operação inversa da potência explicada de um jeito simples.',
+        keywords: 'raiz radiciacao quadrada cubica indice radicando fatorar',
+        summary5s: 'Achar qual número, multiplicado por ele mesmo, dá o <span class="text-indigo-600 font-bold">radicando</span> debaixo da raiz.',
+        formulaHtml: `<sup class="text-emerald-600 text-2xl">2</sup>√<span class="text-indigo-600">16</span> = <span class="text-blue-600">4</span> <span class="text-base text-slate-500 ml-2">(pois 4² = 16)</span>`,
+        legend: 'Verde: Índice • Roxo: Radicando (número dentro) • Azul: Raiz (resposta)',
+        examples: [
+          { q: '√49', steps: ['Qual número × ele mesmo dá 49?', '7 × 7 = 49'], a: '7' },
+          { q: '∛27', steps: ['Qual número multiplicado 3 vezes dá 27?', '3 × 3 × 3 = 27'], a: '3' },
+          { q: '√(9 × 16)', steps: ['Pode separar: √9 × √16', '3 × 4 = 12'], a: '12' }
+        ],
+        shortcuts: [
+          'Quando não aparece índice na raiz, ele é 2 (raiz quadrada).',
+          'Decore os quadrados de 1 a 12 (1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144).',
+          'Raiz de multiplicação pode virar multiplicação de raízes.'
+        ],
+        quizzes: [
+          { q: 'Quanto é √81?', a: '9' },
+          { q: 'Quanto é ∛8?', a: '2 (2 × 2 × 2 = 8)' },
+          { q: 'Quanto é √100?', a: '10' }
+        ],
+        simType: 'root'
+      },
+      {
+        id: 'equacao1',
+        track: 'base',
+        badge: '2x + 4 = 10',
+        title: 'Equação do 1º grau: como resolver',
+        desc: 'Como isolar o X sem errar sinal ao trocar de lado.',
+        keywords: 'equacao primeiro grau x isolar sinal balanca resolver',
+        summary5s: 'Deixe o <span class="text-blue-600 font-bold">X</span> sozinho de um lado. Tudo que cruza o <span class="text-coral font-bold">=</span> faz a operação inversa.',
+        formulaHtml: `<span class="text-blue-600">2x</span> + <span class="text-emerald-600">4</span> = <span class="text-indigo-600">10</span> → <span class="text-blue-600">x</span> = <span class="text-indigo-600">3</span>`,
+        legend: 'Azul: Incógnita (x) • Verde: Soma/Subtração • Roxo: Resultado',
+        examples: [
+          { q: 'x + 7 = 15', steps: ['O +7 passa para o outro lado como -7', 'x = 15 - 7'], a: 'x = 8' },
+          { q: '2x + 4 = 10', steps: ['2x = 10 - 4 → 2x = 6', 'x = 6 ÷ 2'], a: 'x = 3' },
+          { q: '5x - 3 = 2x + 9', steps: ['Junte os x: 5x - 2x = 9 + 3', '3x = 12 → x = 12 ÷ 3'], a: 'x = 4' }
+        ],
+        shortcuts: [
+          'Somando (+) passa subtraindo (-), e vice-versa.',
+          'Multiplicando (×) passa dividindo (÷), e vice-versa.',
+          'Sempre teste o valor de x na conta original para ter certeza.'
+        ],
+        quizzes: [
+          { q: 'Resolva: x - 5 = 9', a: 'x = 14' },
+          { q: 'Resolva: 3x = 21', a: 'x = 7' },
+          { q: 'Resolva: 2x - 1 = 5', a: 'x = 3' }
+        ],
+        simType: 'none'
+      },
+      {
+        id: 'sistemas',
+        track: 'base',
+        badge: 'x + y = 7',
+        title: 'Sistemas de equações: como resolver',
+        desc: 'Método da adição e da substituição passo a passo.',
+        keywords: 'sistema equacoes adicao substituicao x y duas variaveis',
+        summary5s: 'Elimine uma letra (<span class="text-blue-600 font-bold">x</span> ou <span class="text-emerald-600 font-bold">y</span>) somando ou substituindo para achar a outra.',
+        formulaHtml: `<span class="text-blue-600">x</span> + <span class="text-emerald-600">y</span> = 7 &nbsp;|&nbsp; <span class="text-blue-600">x</span> - <span class="text-emerald-600">y</span> = 3`,
+        legend: 'Azul: x • Verde: y • Some as duas linhas para cancelar o y!',
+        examples: [
+          { q: 'x + y = 7 e x - y = 3 (Adição)', steps: ['Some as colunas: (x+x) + (y-y) = 7+3', '2x = 10 → x = 5', 'Volte na 1ª: 5 + y = 7 → y = 2'], a: 'x = 5, y = 2' },
+          { q: 'y = 2x e x + y = 12 (Substituição)', steps: ['Troque y por 2x: x + 2x = 12', '3x = 12 → x = 4', 'y = 2 × 4 = 8'], a: 'x = 4, y = 8' },
+          { q: '2x + y = 10 e x + y = 6', steps: ['Subtraia a 2ª da 1ª: (2x-x) + (y-y) = 10-6', 'x = 4 → 4 + y = 6 → y = 2'], a: 'x = 4, y = 2' }
+        ],
+        shortcuts: [
+          'Viu +y e -y? Vá direto pelo método da adição.',
+          'Viu uma letra já isolada (tipo y = 2x)? Use substituição.',
+          'Achou uma letra? Substitua em qualquer equação original para achar a outra.'
+        ],
+        quizzes: [
+          { q: 'Se x + y = 10 e x - y = 4, quanto vale x?', a: 'x = 7 (2x = 14)' },
+          { q: 'No mesmo sistema, quanto vale y?', a: 'y = 3 (7 + y = 10)' },
+          { q: 'Se y = 3x e x = 2, quanto vale y?', a: 'y = 6' }
+        ],
+        simType: 'none'
+      },
+      {
+        id: 'porcentagem',
+        track: 'base',
+        badge: '20% = 0,2',
+        title: 'Porcentagem: como calcular',
+        desc: 'Truque dos 10%, regra de três, aumento e desconto rápido.',
+        keywords: 'porcentagem porcento desconto aumento 10% regra de tres calculo mental',
+        summary5s: '<strong>"Por cento"</strong> significa <strong>dividido por 100</strong>. Ache <span class="text-emerald-600 font-bold">10%</span> andando uma vírgula para a esquerda.',
+        formulaHtml: `<span class="text-blue-600">20%</span> de <span class="text-indigo-600">150</span> = 0,20 × 150 = <span class="text-emerald-600">30</span>`,
+        legend: 'Azul: Taxa (%) • Roxo: Valor total • Verde: Parte encontrada',
+        examples: [
+          { q: '15% de 200 (Truque dos 10%)', steps: ['10% de 200 = 20 (anda a vírgula)', '5% é metade de 10% → 10', 'Soma: 20 + 10'], a: '30' },
+          { q: 'Desconto de 20% em R$ 80', steps: ['10% de 80 = 8 → 20% = 16', '80 - 16 = 64 (ou 80 × 0,8)'], a: 'R$ 64' },
+          { q: 'Aumento de 10% em R$ 50', steps: ['10% de 50 = 5', '50 + 5 = 55 (ou 50 × 1,1)'], a: 'R$ 55' }
+        ],
+        shortcuts: [
+          '10% → ande 1 casa para a esquerda; 1% → ande 2 casas.',
+          'Desconto de X% → multiplique por (1 - X/100). Ex: -20% = × 0,80.',
+          'Aumento de X% → multiplique por (1 + X/100). Ex: +10% = × 1,10.'
+        ],
+        quizzes: [
+          { q: 'Quanto é 10% de 350?', a: '35' },
+          { q: 'Quanto é 25% de 80?', a: '20 (é um quarto de 80)' },
+          { q: 'R$ 100 com 15% de desconto fica quanto?', a: 'R$ 85' }
+        ],
+        simType: 'percent'
+      },
+      {
+        id: 'fracoes',
+        track: 'base',
+        badge: '½ + ¼ = ¾',
+        title: 'Operações com frações: como resolver',
+        desc: 'Soma, subtração, multiplicação e divisão sem travar no MMC.',
+        keywords: 'fracao fracoes soma subtracao multiplicacao divisao mmc borboleta denominador numerador',
+        summary5s: '<span class="text-blue-600 font-bold">Multiplicar</span> é reto. <span class="text-coral font-bold">Dividir</span> copia a 1ª e inverte a 2ª. <span class="text-emerald-600 font-bold">Somar</span> precisa do mesmo número embaixo.',
+        formulaHtml: `<span class="text-blue-600">a</span>/<span class="text-emerald-600">b</span> × <span class="text-blue-600">c</span>/<span class="text-emerald-600">d</span> = <span class="text-indigo-600">(a×c)</span>/<span class="text-indigo-600">(b×d)</span>`,
+        legend: 'Azul: Numerador (em cima) • Verde: Denominador (em baixo)',
+        examples: [
+          { q: '1/2 + 1/3 (Método borboleta)', steps: ['Multiplica cruzado em cima: (1×3) + (1×2) = 5', 'Multiplica em baixo: 2 × 3 = 6'], a: '5/6' },
+          { q: '2/3 × 4/5 (Linha reta)', steps: ['Cima × cima: 2 × 4 = 8', 'Baixo × baixo: 3 × 5 = 15'], a: '8/15' },
+          { q: '3/4 ÷ 1/2 (Inverte a segunda)', steps: ['Copia 3/4 e multiplica pelo inverso (2/1)', '3/4 × 2/1 = 6/4 = simplificando por 2'], a: '3/2' }
+        ],
+        shortcuts: [
+          'Denominadores iguais? Só soma/subtrai em cima e mantém em baixo.',
+          'Denominadores diferentes? Use MMC ou o método borboleta (cruzado).',
+          'Divisão de frações = copia a 1ª × o inverso da 2ª.'
+        ],
+        quizzes: [
+          { q: 'Quanto é 1/4 + 2/4?', a: '3/4' },
+          { q: 'Quanto é 1/2 × 3/5?', a: '3/10' },
+          { q: 'Quanto é 1/2 ÷ 1/4?', a: '2 (1/2 × 4/1 = 4/2 = 2)' }
+        ],
+        simType: 'fraction'
+      },
+      {
+        id: 'logaritmo',
+        track: 'adv',
+        badge: 'log₂ 8 = 3',
+        title: 'Logaritmo: como fazer',
+        desc: 'Descubra o expoente escondido em 5 segundos.',
+        keywords: 'log logaritmo base logaritmando expoente',
+        summary5s: 'Logaritmo responde a uma pergunta só: <strong>a <span class="text-blue-600">base</span> elevada a QUANTO dá o <span class="text-indigo-600">alvo</span>?</strong>',
+        formulaHtml: `log<sub class="text-blue-600">2</sub> <span class="text-indigo-600">8</span> = <span class="text-emerald-600">3</span> <span class="text-base text-slate-500 ml-2">(pois 2³ = 8)</span>`,
+        legend: 'Azul: Base • Roxo: Logaritmando (alvo) • Verde: Resultado (expoente)',
+        examples: [
+          { q: 'log₂ 16', steps: ['2 elevado a quanto dá 16?', '2 × 2 × 2 × 2 = 16 (4 vezes)'], a: '4' },
+          { q: 'log₁₀ 1000', steps: ['10 elevado a quanto dá 1000?', 'Conte os zeros: 3 zeros'], a: '3' },
+          { q: 'log₅ 1', steps: ['5 elevado a quanto dá 1?', 'Qualquer base ≠ 0 elevada a 0 dá 1'], a: '0' }
+        ],
+        shortcuts: [
+          'log de 1 em qualquer base = 0.',
+          'log quando a base = alvo (ex: log₇ 7) = 1.',
+          'Sem base escrita? A base é 10.'
+        ],
+        quizzes: [
+          { q: 'Quanto é log₂ 8?', a: '3' },
+          { q: 'Quanto é log₃ 9?', a: '2' },
+          { q: 'Quanto é log₁₀ 100?', a: '2' }
+        ],
+        simType: 'log'
+      },
+      {
+        id: 'log-prop',
+        track: 'adv',
+        badge: 'log(a·b)',
+        title: 'Propriedades do Logaritmo',
+        desc: 'Multiplicação vira soma, divisão vira subtração e regra do tombamento.',
+        keywords: 'propriedades logaritmo tombamento soma subtracao mudanca base',
+        summary5s: 'Logaritmos transformam contas difíceis em fáceis: <strong>× vira +</strong>, <strong>÷ vira -</strong> e <strong>expoente tomba para a frente</strong>.',
+        formulaHtml: `log(<span class="text-blue-600">a</span>·<span class="text-indigo-600">b</span>) = log <span class="text-blue-600">a</span> + log <span class="text-indigo-600">b</span>`,
+        legend: 'Azul e Roxo: Fatores • Verde: Expoente que tomba',
+        examples: [
+          { q: 'log₂ (4 × 8)', steps: ['Separe em soma: log₂ 4 + log₂ 8', '2 + 3 = 5'], a: '5' },
+          { q: 'log₃ (27 ÷ 3)', steps: ['Separe em subtração: log₃ 27 - log₃ 3', '3 - 1 = 2'], a: '2' },
+          { q: 'log₂ (8⁵)', steps: ['Tombamento: 5 × log₂ 8', '5 × 3 = 15'], a: '15' }
+        ],
+        shortcuts: [
+          'Multiplicação dentro do log → soma fora.',
+          'Divisão dentro do log → subtração fora.',
+          'Expoente dentro do log → tomba multiplicando na frente.'
+        ],
+        quizzes: [
+          { q: 'log(a · b) é igual a...', a: 'log a + log b' },
+          { q: 'log(10²) usando tombamento:', a: '2 · log 10 = 2' },
+          { q: 'log(a ÷ b) é igual a...', a: 'log a - log b' }
+        ],
+        simType: 'none'
+      }
+    ];
+
+    function renderCards(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const baseGrid = document.getElementById('gridBase');
+      const advGrid = document.getElementById('gridAdv');
+      baseGrid.innerHTML = '';
+      advGrid.innerHTML = '';
+
+      let baseCount = 0, advCount = 0;
+
+      lessons.forEach(l => {
+        const hay = `${l.title} ${l.desc} ${l.keywords} ${l.badge}`.toLowerCase();
+        if (q && !hay.includes(q)) return;
+
+        const card = `
+          <button onclick="openLesson('${l.id}')" class="text-left p-5 rounded-2xl bg-white border border-slate-200 hover:border-emeraldBrand hover:shadow-md transition flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-navy font-mono text-xs font-bold">${l.badge}</span>
+                <span class="text-[11px] font-bold uppercase tracking-wide text-emeraldBrand">Disponível</span>
+              </div>
+              <h3 class="font-bold text-navy text-base mb-1.5 group-hover:text-emeraldBrand transition">${l.title}</h3>
+              <p class="text-sm text-slate-500 leading-snug">${l.desc}</p>
+            </div>
+          </button>`;
+
+        if (l.track === 'base') {
+          baseGrid.innerHTML += card;
+          baseCount++;
+        } else {
+          advGrid.innerHTML += card;
+          advCount++;
+        }
+      });
+
+      document.getElementById('trackBase').classList.toggle('hidden', baseCount === 0);
+      document.getElementById('trackAdv').classList.toggle('hidden', advCount === 0);
+      document.getElementById('noResults').classList.toggle('hidden', (baseCount + advCount) > 0);
+    }
+
+    function filterTopics() {
+      const val = document.getElementById('searchInput').value;
+      renderCards(val);
+    }
+
+    function goHome() {
+      document.getElementById('lessonView').classList.add('hidden');
+      document.getElementById('homeView').classList.remove('hidden');
+      document.getElementById('printBtn').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function focusDiscoverSearch() {
+      const home = document.getElementById('homeView');
+      if (home.classList.contains('hidden')) {
+        goHome();
+      }
+      const input = document.getElementById('searchInput');
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      input.focus({ preventScroll: false });
+      input.click();
+    }
+
+    function buildSimulator(type) {
+      if (type === 'power') {
+        return `
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 no-print">
+            <h3 class="font-bold text-navy mb-3">Simulador rápido de Potência</h3>
+            <div class="flex flex-wrap items-center gap-3">
+              <input id="simA" type="number" value="2" class="w-24 px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+              <span class="font-bold">elevado a</span>
+              <input id="simB" type="number" value="3" class="w-24 px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+              <button onclick="document.getElementById('simOut').textContent = Math.pow(Number(simA.value), Number(simB.value))" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold">Calcular</button>
+              <span class="font-bold text-indigo-700 text-lg">= <span id="simOut">8</span></span>
+            </div>
+          </div>`;
+      }
+      if (type === 'root') {
+        return `
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 no-print">
+            <h3 class="font-bold text-navy mb-3">Simulador rápido de Raiz Quadrada</h3>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-bold">√</span>
+              <input id="simR" type="number" value="49" min="0" class="w-28 px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+              <button onclick="document.getElementById('simOut').textContent = Number(simR.value) >= 0 ? Math.sqrt(Number(simR.value)) : 'Inválido'" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold">Calcular</button>
+              <span class="font-bold text-indigo-700 text-lg">= <span id="simOut">7</span></span>
+            </div>
+          </div>`;
+      }
+      if (type === 'percent') {
+        return `
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 no-print">
+            <h3 class="font-bold text-navy mb-3">Simulador rápido de Porcentagem</h3>
+            <div class="flex flex-wrap items-center gap-3">
+              <input id="simP" type="number" value="15" class="w-24 px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+              <span class="font-bold">% de</span>
+              <input id="simV" type="number" value="200" class="w-28 px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+              <button onclick="document.getElementById('simOut').textContent = ((Number(simP.value)/100)*Number(simV.value)).toFixed(2).replace(/\\.00$/,'')" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold">Calcular</button>
+              <span class="font-bold text-emerald-700 text-lg">= <span id="simOut">30</span></span>
+            </div>
+          </div>`;
+      }
+      if (type === 'fraction') {
+        return `
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 no-print">
+            <h3 class="font-bold text-navy mb-3">Simulador de Frações (a/b + c/d)</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="f1" type="number" value="1" class="w-16 px-2 py-2 rounded-xl border border-slate-300 bg-white text-center" /> /
+              <input id="f2" type="number" value="2" class="w-16 px-2 py-2 rounded-xl border border-slate-300 bg-white text-center" />
+              <span class="font-bold mx-1">+</span>
+              <input id="f3" type="number" value="1" class="w-16 px-2 py-2 rounded-xl border border-slate-300 bg-white text-center" /> /
+              <input id="f4" type="number" value="3" class="w-16 px-2 py-2 rounded-xl border border-slate-300 bg-white text-center" />
+              <button onclick="calcFrac()" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold ml-1">Somar</button>
+              <span class="font-bold text-indigo-700 text-lg ml-1">= <span id="simOut">5/6</span></span>
+            </div>
+          </div>`;
+      }
+      if (type === 'log') {
+        return `
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 no-print">
+            <h3 class="font-bold text-navy mb-3">Simulador rápido de Logaritmo</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold">Base</span>
+              <input id="logB" type="number" value="2" min="2" class="w-20 px-2 py-2 rounded-xl border border-slate-300 bg-white text-center" />
+              <span class="font-bold">Alvo</span>
+              <input id="logN" type="number" value="8" min="1" class="w-24 px-2 py-2 rounded-xl border border-slate-300 bg-white text-center" />
+              <button onclick="document.getElementById('simOut').textContent = (Math.log(Number(logN.value))/Math.log(Number(logB.value))).toFixed(3).replace(/\\.?0+$/,'')" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold">Calcular</button>
+              <span class="font-bold text-emerald-700 text-lg">= <span id="simOut">3</span></span>
+            </div>
+          </div>`;
+      }
+      return '';
+    }
+
+    function gcd(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b) { const t = b; b = a % b; a = t; }
+      return a || 1;
+    }
+
+    function calcFrac() {
+      const a = Number(f1.value), b = Number(f2.value), c = Number(f3.value), d = Number(f4.value);
+      if (b === 0 || d === 0) { document.getElementById('simOut').textContent = 'Erro (÷0)'; return; }
+      const num = a * d + c * b;
+      const den = b * d;
+      const g = gcd(num, den);
+      document.getElementById('simOut').textContent = `${num / g}/${den / g}`;
+    }
+
+    function openLesson(id) {
+      const idx = lessons.findIndex(l => l.id === id);
+      const l = lessons[idx];
+      if (!l) return;
+
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('lessonView').classList.remove('hidden');
+      document.getElementById('printBtn').classList.remove('hidden');
+
+      const examplesHtml = l.examples.map((ex, i) => `
+        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70">
+          <div class="text-xs font-bold text-slate-400 uppercase mb-1">Exemplo ${i + 1}</div>
+          <div class="font-bold text-navy text-lg mb-2">${ex.q}</div>
+          <ul class="text-sm text-slate-600 space-y-1 mb-2 list-disc list-inside">
+            ${ex.steps.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+          <div class="text-sm font-bold text-emeraldBrand">Resposta: ${ex.a}</div>
+        </div>`).join('');
+
+      const quizHtml = l.quizzes.map((qz, i) => `
+        <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+          <div class="font-semibold text-navy mb-2">${i + 1}. ${qz.q}</div>
+          <button onclick="document.getElementById('qa${i}').classList.toggle('hidden')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-navy">
+            Ver resposta
+          </button>
+          <div id="qa${i}" class="hidden mt-2 text-sm font-bold text-emeraldBrand quiz-answer">
+            ${qz.a}
+          </div>
+        </div>`).join('');
+
+      document.getElementById('lessonContent').innerHTML = `
+        <div class="mb-6">
+          <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-navy font-mono text-xs font-bold mb-2">${l.badge}</span>
+          <h1 class="text-3xl sm:text-4xl font-black text-navy tracking-tight mb-2">${l.title}</h1>
+          <p class="text-slate-600">${l.desc}</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 mb-6">
+          <div class="text-xs font-bold uppercase tracking-wide text-emeraldBrand mb-1">Resumo de 5 segundos</div>
+          <p class="text-base text-slate-800">${l.summary5s}</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 text-center mb-6">
+          <div class="text-2xl sm:text-3xl font-black tracking-tight mb-2">${l.formulaHtml}</div>
+          <p class="text-xs text-slate-500">${l.legend}</p>
+        </div>
+
+        <div class="mb-6">
+          <h2 class="text-lg font-bold text-navy mb-3">3 exemplos passo a passo</h2>
+          <div class="grid md:grid-cols-3 gap-4">${examplesHtml}</div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-navy text-white mb-6">
+          <div class="text-xs font-bold uppercase tracking-wide text-gold mb-2">3 atalhos para não esquecer</div>
+          <ul class="space-y-1.5 text-sm list-disc list-inside text-slate-100">
+            ${l.shortcuts.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+        </div>
+
+        ${buildSimulator(l.simType)}
+
+        <div class="mt-6 no-print">
+          <h2 class="text-lg font-bold text-navy mb-3">Mini-quiz rápido</h2>
+          <div class="grid md:grid-cols-3 gap-3">${quizHtml}</div>
+        </div>
+      `;
+
+      const prev = lessons[(idx - 1 + lessons.length) % lessons.length];
+      const next = lessons[(idx + 1) % lessons.length];
+      const prevBtn = document.getElementById('prevLessonBtn');
+      const nextBtn = document.getElementById('nextLessonBtn');
+      prevBtn.textContent = `← ${prev.title}`;
+      prevBtn.onclick = () => openLesson(prev.id);
+      nextBtn.textContent = `${next.title} →`;
+      nextBtn.onclick = () => openLesson(next.id);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Inicializar
+    renderCards();
+  </script>
+</body>
+</html>
