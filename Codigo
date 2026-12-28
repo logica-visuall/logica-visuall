@@ -536,7 +536,7 @@
       document.getElementById('printBtn').classList.remove('hidden');
 
       const examplesHtml = l.examples.map((ex, i) => `
-        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70">
+        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 print-avoid">
           <div class="text-xs font-bold text-slate-400 uppercase mb-1">Exemplo ${i + 1}</div>
           <div class="font-bold text-navy text-lg mb-2">${ex.q}</div>
           <ul class="text-sm text-slate-600 space-y-1 mb-2 list-disc list-inside">
@@ -578,7 +578,7 @@
           <div class="grid md:grid-cols-3 gap-4 print-grid-3">${examplesHtml}</div>
         </div>
 
-        <div class="p-5 rounded-2xl bg-navy text-white mb-6">
+        <div class="p-5 rounded-2xl bg-navy text-white mb-6 print-avoid">
           <div class="text-xs font-bold uppercase tracking-wide text-gold mb-2">3 atalhos para não esquecer</div>
           <ul class="space-y-1.5 text-sm list-disc list-inside text-slate-100">
             ${l.shortcuts.map(s => `<li>${s}</li>`).join('')}
