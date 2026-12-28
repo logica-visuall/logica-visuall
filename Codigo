@@ -589,7 +589,7 @@
 
         <div class="mt-6 no-print">
           <h2 class="text-lg font-bold text-navy mb-3">Mini-quiz rápido</h2>
-          <div class="grid md:grid-cols-3 gap-3">${quizHtml}</div>
+          <div class="grid md:grid-cols-3 gap-3 print-grid-3">${quizHtml}</div>
         </div>
       `;
 
