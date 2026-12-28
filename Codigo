@@ -575,7 +575,7 @@
 
         <div class="mb-6">
           <h2 class="text-lg font-bold text-navy mb-3">3 exemplos passo a passo</h2>
-          <div class="grid md:grid-cols-3 gap-4">${examplesHtml}</div>
+          <div class="grid md:grid-cols-3 gap-4 print-grid-3">${examplesHtml}</div>
         </div>
 
         <div class="p-5 rounded-2xl bg-navy text-white mb-6">
