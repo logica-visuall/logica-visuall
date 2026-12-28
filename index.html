@@ -33,7 +33,21 @@
   <style>
     html { scroll-behavior: smooth; }
     .quiz-answer { transition: all 0.2s ease; }
-
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.05;
+  margin: 0 3px;
+}
+.frac span:first-child {
+  border-bottom: 2px solid currentColor;
+  padding: 0 4px 1px;
+}
+.frac span:last-child {
+  padding: 1px 4px 0;
+}
     @media print {
       @page { size: A4 portrait; margin: 8mm; }
       .no-print { display: none !important; }
@@ -221,6 +235,212 @@
         simType: 'power'
       },
       {
+        id: 'equacao1',
+        track: 'base',
+        badge: '2x + 4 = 10',
+        title: 'Equação do 1º grau: como resolver',
+        desc: 'Passo a passo visual para isolar o x sem errar sinal.',
+        keywords: 'equacao primeiro grau x isolar sinal balanca resolver',
+        summary5s: 'Pense numa <strong>balança</strong>: o <span class="text-blue-600 font-bold">x</span> quer ficar sozinho. Quem muda de lado do <span class="text-coral font-bold">=</span> troca o sinal.',
+        formulaHtml: `<span class="text-blue-600">2x</span> + <span class="text-emerald-600">4</span> = <span class="text-indigo-600">10</span> → <span class="text-blue-600">x</span> = <span class="text-indigo-600">3</span>`,
+        legend: '1º tira o +4 (vira -4) • 2º tira o ×2 (vira ÷2)',
+        diagramHtml: `
+          <div class="grid grid-cols-3 gap-2 text-center text-sm font-mono">
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] font-sans font-bold text-slate-400 mb-1">PASSO 1</div>
+              <div>2x + 4 = 10</div>
+              <div class="text-xs text-coral font-sans mt-1">−4 dos dois lados</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] font-sans font-bold text-slate-400 mb-1">PASSO 2</div>
+              <div>2x = 6</div>
+              <div class="text-xs text-blue-600 font-sans mt-1">÷2 dos dois lados</div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="text-[11px] font-sans font-bold text-emeraldBrand mb-1">RESULTADO</div>
+              <div class="font-bold text-navy text-base">x = 3</div>
+              <div class="text-xs text-slate-600 font-sans mt-1">2·3 + 4 = 10 ✓</div>
+            </div>
+          </div>`,
+        examples: [
+          { q: 'x + 7 = 15', steps: ['Tire 7 dos dois lados: x = 15 − 7'], a: 'x = 8' },
+          { q: '2x + 4 = 10', steps: ['2x = 10 − 4 → 2x = 6', 'x = 6 ÷ 2'], a: 'x = 3' },
+          { q: '5x − 3 = 2x + 9', steps: ['Junta x: 5x − 2x = 9 + 3', '3x = 12 → x = 4'], a: 'x = 4' }
+        ],
+        shortcuts: [
+          'Soma (+) vira subtração (−) ao atravessar o =.',
+          'Multiplicação (×) vira divisão (÷) ao atravessar o =.',
+          'Sempre confira substituindo o x no início.'
+        ],
+        quizzes: [
+          { q: 'x − 5 = 9', a: 'x = 14' },
+          { q: '3x = 21', a: 'x = 7' },
+          { q: '2x − 1 = 5', a: 'x = 3' }
+        ],
+        simType: 'none'
+      },
+      {
+        id: 'sistemas',
+        track: 'base',
+        badge: 'x + y = 7',
+        title: 'Sistemas de equações: como resolver',
+        desc: 'Cancele uma letra somando as linhas como numa conta normal.',
+        keywords: 'sistema equacoes adicao substituicao x y duas variaveis',
+        summary5s: 'Alinhe <span class="text-blue-600 font-bold">x</span> embaixo de <span class="text-blue-600 font-bold">x</span> e <span class="text-emerald-600 font-bold">y</span> embaixo de <span class="text-emerald-600 font-bold">y</span>. Se tiver sinais opostos, some para cortar.',
+        formulaHtml: `x + y = 7 &nbsp;+&nbsp; x − y = 3 &nbsp;→&nbsp; 2x = 10`,
+        legend: '+y e −y se cancelam (viram 0)',
+        diagramHtml: `
+          <div class="max-w-sm mx-auto font-mono text-sm bg-white p-4 rounded-xl border border-slate-200 space-y-1">
+            <div class="flex justify-between"><span>x</span><span class="text-emerald-600 font-bold">+ y</span><span>= 7</span></div>
+            <div class="flex justify-between border-b-2 border-navy pb-2"><span>x</span><span class="text-coral font-bold">− y</span><span>= 3</span></div>
+            <div class="flex justify-between pt-2 font-bold text-navy"><span>2x</span><span class="text-slate-400">0</span><span>= 10 → x = 5</span></div>
+          </div>`,
+        examples: [
+          { q: 'x + y = 7 e x − y = 3', steps: ['Soma vertical: 2x = 10 → x = 5', 'Volta: 5 + y = 7 → y = 2'], a: 'x = 5, y = 2' },
+          { q: 'y = 2x e x + y = 12', steps: ['Troca y: x + 2x = 12 → x = 4', 'y = 2 × 4'], a: 'x = 4, y = 8' },
+          { q: '2x + y = 10 e x + y = 6', steps: ['Subtrai de cima para baixo: x = 4', '4 + y = 6 → y = 2'], a: 'x = 4, y = 2' }
+        ],
+        shortcuts: [
+          '+y com −y → some as equações.',
+          'Letra já isolada → substitua direto.',
+          'Achou uma letra, jogue na conta mais simples para achar a outra.'
+        ],
+        quizzes: [
+          { q: 'x + y = 10 e x − y = 4 → x =', a: '7' },
+          { q: 'No mesmo sistema → y =', a: '3' },
+          { q: 'y = 3x e x = 2 → y =', a: '6' }
+        ],
+        simType: 'none'
+      },
+      {
+        id: 'fracoes',
+        track: 'base',
+        badge: '½ + ¼',
+        title: 'Operações com frações: como resolver',
+        desc: 'Soma, multiplicação e divisão com frações em pé, do jeito certo.',
+        keywords: 'fracao fracoes soma subtracao multiplicacao divisao mmc denominador numerador',
+        summary5s: 'Em cima é <strong>parte</strong>, embaixo é o <strong>todo</strong>. Para somar com bases diferentes, iguale embaixo; para multiplicar, vá reto.',
+        formulaHtml: `<span class="frac text-blue-600"><span>1</span><span>2</span></span> + <span class="frac text-emerald-600"><span>1</span><span>4</span></span> = <span class="frac text-indigo-600"><span>3</span><span>4</span></span>`,
+        legend: 'Numerador em cima • Denominador embaixo',
+        diagramHtml: `
+          <div class="grid grid-cols-3 gap-3 text-center text-xs">
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <div class="font-bold text-navy mb-1">Soma (base igual)</div>
+              <div class="h-4 rounded bg-slate-100 overflow-hidden flex mb-1">
+                <div class="w-1/4 bg-emeraldBrand"></div>
+                <div class="w-2/4 bg-blue-500"></div>
+              </div>
+              <span class="frac"><span>1</span><span>4</span></span> + <span class="frac"><span>2</span><span>4</span></span> = <span class="frac"><span>3</span><span>4</span></span>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <div class="font-bold text-navy mb-1">Multiplicação (reto)</div>
+              <div class="py-1 font-mono"><span class="frac"><span>2</span><span>3</span></span> × <span class="frac"><span>4</span><span>5</span></span> = <span class="frac"><span>8</span><span>15</span></span></div>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <div class="font-bold text-navy mb-1">Divisão (inverte 2ª)</div>
+              <div class="py-1 font-mono"><span class="frac"><span>3</span><span>4</span></span> ÷ <span class="frac"><span>1</span><span>2</span></span> = <span class="frac"><span>3</span><span>4</span></span> × <span class="frac"><span>2</span><span>1</span></span></div>
+            </div>
+          </div>`,
+        examples: [
+          { q: '<span class="frac"><span>1</span><span>2</span></span> + <span class="frac"><span>1</span><span>3</span></span>', steps: ['Base comum 6: <span class="frac"><span>3</span><span>6</span></span> + <span class="frac"><span>2</span><span>6</span></span>'], a: '<span class="frac"><span>5</span><span>6</span></span>' },
+          { q: '<span class="frac"><span>2</span><span>3</span></span> × <span class="frac"><span>4</span><span>5</span></span>', steps: ['Cima 2×4 = 8', 'Baixo 3×5 = 15'], a: '<span class="frac"><span>8</span><span>15</span></span>' },
+          { q: '<span class="frac"><span>3</span><span>4</span></span> ÷ <span class="frac"><span>1</span><span>2</span></span>', steps: ['Multiplica pelo inverso: <span class="frac"><span>3</span><span>4</span></span> × <span class="frac"><span>2</span><span>1</span></span> = <span class="frac"><span>6</span><span>4</span></span>'], a: '<span class="frac"><span>3</span><span>2</span></span>' }
+        ],
+        shortcuts: [
+          'Denominadores iguais → soma só em cima.',
+          'Denominadores diferentes → ache MMC ou base comum.',
+          'Divisão → copia a 1ª e inverte a 2ª.'
+        ],
+        quizzes: [
+          { q: '<span class="frac"><span>1</span><span>4</span></span> + <span class="frac"><span>2</span><span>4</span></span>', a: '3/4' },
+          { q: '<span class="frac"><span>1</span><span>2</span></span> × <span class="frac"><span>3</span><span>5</span></span>', a: '3/10' },
+          { q: '<span class="frac"><span>1</span><span>2</span></span> ÷ <span class="frac"><span>1</span><span>4</span></span>', a: '2' }
+        ],
+        simType: 'fraction'
+      },
+      {
+        id: 'regra-de-tres',
+        track: 'base',
+        badge: '2 → 10 | 5 → x',
+        title: 'Regra de três simples',
+        desc: 'Compare duas grandezas em colunas e ache o x sem decorar fórmula.',
+        keywords: 'regra de tres simples proporcao direta inversa cruzado grandeza',
+        summary5s: 'Mesma unidade na mesma coluna. Se <strong>sobe junto</strong> (direta), <span class="text-emerald-600 font-bold">multiplique em cruz</span>.',
+        formulaHtml: `<span class="frac text-blue-600"><span>2</span><span>5</span></span> = <span class="frac text-emerald-600"><span>10</span><span>x</span></span> → 2x = 50`,
+        legend: 'Coluna 1: quantidade • Coluna 2: preço/tempo',
+        diagramHtml: `
+          <div class="max-w-md mx-auto grid grid-cols-3 items-center text-center font-mono text-sm bg-white p-4 rounded-xl border border-slate-200">
+            <div class="space-y-2">
+              <div class="text-[11px] font-sans text-slate-400">CADERNOS</div>
+              <div class="font-bold text-blue-600">2</div>
+              <div class="font-bold text-blue-600">5</div>
+            </div>
+            <div class="text-coral font-bold text-lg">✕</div>
+            <div class="space-y-2">
+              <div class="text-[11px] font-sans text-slate-400">PREÇO (R$)</div>
+              <div class="font-bold text-emeraldBrand">10</div>
+              <div class="font-bold text-indigo-600">x</div>
+            </div>
+          </div>`,
+        examples: [
+          { q: '2 cadernos = R$ 10 → 5 cadernos = x', steps: ['Direta: 2·x = 5·10', '2x = 50 → x = 25'], a: 'R$ 25' },
+          { q: '60 km/h (4h) → 120 km/h (x)', steps: ['Inversa: 120·x = 60·4', 'x = 240 ÷ 120'], a: '2 horas' },
+          { q: '3 folhas/s → 5s', steps: ['Direta: x = 3·5'], a: '15 folhas' }
+        ],
+        shortcuts: [
+          'Mais = mais ou menos = menos → cruz (X).',
+          'Mais = menos → linha reta.',
+          'Confira se a resposta faz sentido na vida real.'
+        ],
+        quizzes: [
+          { q: '4 pães = R$ 6 → 8 pães =', a: 'R$ 12' },
+          { q: '2 pedreiros = 10 dias → 4 =', a: '5 dias' },
+          { q: '5 L = 2 baldes → 6 baldes =', a: '15 L' }
+        ],
+        simType: 'rule3'
+      },
+      {
+        id: 'pitagoras',
+        track: 'base',
+        badge: 'a² = b² + c²',
+        title: 'Teorema de Pitágoras',
+        desc: 'A relação dos lados de um triângulo retângulo (com ângulo de 90°).',
+        keywords: 'pitagoras triangulo retangulo hipotenusa cateto geometria',
+        summary5s: 'Em todo <strong>triângulo retângulo</strong> (90°), o quadrado da <span class="text-coral font-bold">hipotenusa (a)</span> é igual à soma dos quadrados dos <span class="text-blue-600 font-bold">catetos (b e c)</span>.',
+        formulaHtml: `<span class="text-coral">a²</span> = <span class="text-blue-600">b²</span> + <span class="text-emerald-600">c²</span>`,
+        legend: 'a = hipotenusa (maior lado, oposto ao 90°) • b e c = catetos',
+        diagramHtml: `
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+            <svg class="w-48 h-36 shrink-0" viewBox="0 0 220 160" fill="none" aria-label="Triângulo retângulo">
+              <polygon points="30,130 175,130 30,30" fill="#009E7A" fill-opacity="0.12" stroke="#211D47" stroke-width="3"/>
+              <rect x="30" y="114" width="16" height="16" stroke="#211D47" stroke-width="2" fill="none"/>
+              <text x="98" y="150" fill="#211D47" font-size="14" font-weight="bold">b (cateto)</text>
+              <text x="4" y="84" fill="#211D47" font-size="14" font-weight="bold">c</text>
+              <text x="118" y="72" fill="#FF6B6B" font-size="14" font-weight="bold">a (hip.)</text>
+            </svg>
+            <div class="text-sm text-slate-700 space-y-1 max-w-xs">
+              <p><strong>Triângulo retângulo</strong> tem um canto de <strong>90°</strong> (o quadradinho).</p>
+              <p>Ex.: 3² + 4² = 9 + 16 = 25 → <strong>a = 5</strong>.</p>
+            </div>
+          </div>`,
+        examples: [
+          { q: 'Triângulo com catetos 3 e 4', steps: ['a² = 3² + 4² = 25', 'a = √25'], a: '5' },
+          { q: 'Triângulo com catetos 6 e 8', steps: ['a² = 36 + 64 = 100', 'a = √100'], a: '10' },
+          { q: 'Hipotenusa 13, cateto 5', steps: ['c² = 13² − 5² = 144', 'c = √144'], a: '12' }
+        ],
+        shortcuts: [
+          'Só funciona em triângulo com 90°.',
+          'Trios clássicos: (3, 4, 5) e (5, 12, 13).',
+          'Achando hipotenusa? Soma. Achando cateto? Subtrai.'
+        ],
+        quizzes: [
+          { q: 'Catetos 3 e 4 → hipotenusa =', a: '5' },
+          { q: 'Hipotenusa 10, cateto 6 → outro =', a: '8' },
+          { q: 'Catetos 9 e 12 → hipotenusa =', a: '15' }
+        ],
+        simType: 'pythagoras'
+      },
+      {
         id: 'radiciacao',
         track: 'base',
         badge: '√16 = 4',
@@ -247,60 +467,7 @@
         ],
         simType: 'root'
       },
-      {
-        id: 'equacao1',
-        track: 'base',
-        badge: '2x + 4 = 10',
-        title: 'Equação do 1º grau: como resolver',
-        desc: 'Como isolar o X sem errar sinal ao trocar de lado.',
-        keywords: 'equacao primeiro grau x isolar sinal balanca resolver',
-        summary5s: 'Deixe o <span class="text-blue-600 font-bold">X</span> sozinho de um lado. Tudo que cruza o <span class="text-coral font-bold">=</span> faz a operação inversa.',
-        formulaHtml: `<span class="text-blue-600">2x</span> + <span class="text-emerald-600">4</span> = <span class="text-indigo-600">10</span> → <span class="text-blue-600">x</span> = <span class="text-indigo-600">3</span>`,
-        legend: 'Azul: Incógnita (x) • Verde: Soma/Subtração • Roxo: Resultado',
-        examples: [
-          { q: 'x + 7 = 15', steps: ['O +7 passa para o outro lado como -7', 'x = 15 - 7'], a: 'x = 8' },
-          { q: '2x + 4 = 10', steps: ['2x = 10 - 4 → 2x = 6', 'x = 6 ÷ 2'], a: 'x = 3' },
-          { q: '5x - 3 = 2x + 9', steps: ['Junte os x: 5x - 2x = 9 + 3', '3x = 12 → x = 12 ÷ 3'], a: 'x = 4' }
-        ],
-        shortcuts: [
-          'Somando (+) passa subtraindo (-), e vice-versa.',
-          'Multiplicando (×) passa dividindo (÷), e vice-versa.',
-          'Sempre teste o valor de x na conta original para ter certeza.'
-        ],
-        quizzes: [
-          { q: 'Resolva: x - 5 = 9', a: 'x = 14' },
-          { q: 'Resolva: 3x = 21', a: 'x = 7' },
-          { q: 'Resolva: 2x - 1 = 5', a: 'x = 3' }
-        ],
-        simType: 'none'
-      },
-      {
-        id: 'sistemas',
-        track: 'base',
-        badge: 'x + y = 7',
-        title: 'Sistemas de equações: como resolver',
-        desc: 'Método da adição e da substituição passo a passo.',
-        keywords: 'sistema equacoes adicao substituicao x y duas variaveis',
-        summary5s: 'Elimine uma letra (<span class="text-blue-600 font-bold">x</span> ou <span class="text-emerald-600 font-bold">y</span>) somando ou substituindo para achar a outra.',
-        formulaHtml: `<span class="text-blue-600">x</span> + <span class="text-emerald-600">y</span> = 7 &nbsp;|&nbsp; <span class="text-blue-600">x</span> - <span class="text-emerald-600">y</span> = 3`,
-        legend: 'Azul: x • Verde: y • Some as duas linhas para cancelar o y!',
-        examples: [
-          { q: 'x + y = 7 e x - y = 3 (Adição)', steps: ['Some as colunas: (x+x) + (y-y) = 7+3', '2x = 10 → x = 5', 'Volte na 1ª: 5 + y = 7 → y = 2'], a: 'x = 5, y = 2' },
-          { q: 'y = 2x e x + y = 12 (Substituição)', steps: ['Troque y por 2x: x + 2x = 12', '3x = 12 → x = 4', 'y = 2 × 4 = 8'], a: 'x = 4, y = 8' },
-          { q: '2x + y = 10 e x + y = 6', steps: ['Subtraia a 2ª da 1ª: (2x-x) + (y-y) = 10-6', 'x = 4 → 4 + y = 6 → y = 2'], a: 'x = 4, y = 2' }
-        ],
-        shortcuts: [
-          'Viu +y e -y? Vá direto pelo método da adição.',
-          'Viu uma letra já isolada (tipo y = 2x)? Use substituição.',
-          'Achou uma letra? Substitua em qualquer equação original para achar a outra.'
-        ],
-        quizzes: [
-          { q: 'Se x + y = 10 e x - y = 4, quanto vale x?', a: 'x = 7 (2x = 14)' },
-          { q: 'No mesmo sistema, quanto vale y?', a: 'y = 3 (7 + y = 10)' },
-          { q: 'Se y = 3x e x = 2, quanto vale y?', a: 'y = 6' }
-        ],
-        simType: 'none'
-      },
+      
       {
         id: 'porcentagem',
         track: 'base',
@@ -328,60 +495,7 @@
         ],
         simType: 'percent'
       },
-      {
-        id: 'fracoes',
-        track: 'base',
-        badge: '½ + ¼ = ¾',
-        title: 'Operações com frações: como resolver',
-        desc: 'Soma, subtração, multiplicação e divisão sem travar no MMC.',
-        keywords: 'fracao fracoes soma subtracao multiplicacao divisao mmc borboleta denominador numerador',
-        summary5s: '<span class="text-blue-600 font-bold">Multiplicar</span> é reto. <span class="text-coral font-bold">Dividir</span> copia a 1ª e inverte a 2ª. <span class="text-emerald-600 font-bold">Somar</span> precisa do mesmo número embaixo.',
-        formulaHtml: `<span class="text-blue-600">a</span>/<span class="text-emerald-600">b</span> × <span class="text-blue-600">c</span>/<span class="text-emerald-600">d</span> = <span class="text-indigo-600">(a×c)</span>/<span class="text-indigo-600">(b×d)</span>`,
-        legend: 'Azul: Numerador (em cima) • Verde: Denominador (em baixo)',
-        examples: [
-          { q: '1/2 + 1/3 (Método borboleta)', steps: ['Multiplica cruzado em cima: (1×3) + (1×2) = 5', 'Multiplica em baixo: 2 × 3 = 6'], a: '5/6' },
-          { q: '2/3 × 4/5 (Linha reta)', steps: ['Cima × cima: 2 × 4 = 8', 'Baixo × baixo: 3 × 5 = 15'], a: '8/15' },
-          { q: '3/4 ÷ 1/2 (Inverte a segunda)', steps: ['Copia 3/4 e multiplica pelo inverso (2/1)', '3/4 × 2/1 = 6/4 = simplificando por 2'], a: '3/2' }
-        ],
-        shortcuts: [
-          'Denominadores iguais? Só soma/subtrai em cima e mantém em baixo.',
-          'Denominadores diferentes? Use MMC ou o método borboleta (cruzado).',
-          'Divisão de frações = copia a 1ª × o inverso da 2ª.'
-        ],
-        quizzes: [
-          { q: 'Quanto é 1/4 + 2/4?', a: '3/4' },
-          { q: 'Quanto é 1/2 × 3/5?', a: '3/10' },
-          { q: 'Quanto é 1/2 ÷ 1/4?', a: '2 (1/2 × 4/1 = 4/2 = 2)' }
-        ],
-        simType: 'fraction'
-      },
-      {
-        id: 'regra-de-tres',
-        track: 'base',
-        badge: '2 → 10 | 5 → x',
-        title: 'Regra de três simples',
-        desc: 'Descubra o valor desconhecido sem confundir grandeza direta com inversa.',
-        keywords: 'regra de tres simples proporcao direta inversa cruzado grandeza',
-        summary5s: 'Coloque a <strong>mesma unidade</strong> na mesma coluna. Se as duas sobem juntas, <span class="text-emerald-600 font-bold">multiplique em cruz</span>; se uma sobe e outra desce, <span class="text-coral font-bold">multiplique reto</span>.',
-        formulaHtml: `<span class="text-blue-600">a</span> → <span class="text-emerald-600">b</span> &nbsp;|&nbsp; <span class="text-blue-600">c</span> → <span class="text-indigo-600">x</span>`,
-        legend: 'Azul: 1ª grandeza • Verde: 2ª grandeza • Roxo: Valor que você quer achar',
-        examples: [
-          { q: '2 cadernos = R$ 10. Quanto custam 5?', steps: ['Mais cadernos = mais dinheiro (direta)', 'Multiplica em cruz: 2 · x = 5 · 10', '2x = 50 → x = 50 ÷ 2'], a: 'R$ 25' },
-          { q: 'Carro a 60 km/h leva 4 h. A 120 km/h leva quanto?', steps: ['Mais velocidade = menos tempo (inversa)', 'Multiplica reto: 120 · x = 60 · 4', '120x = 240 → x = 240 ÷ 120'], a: '2 horas' },
-          { q: '3 impressoras imprimem 90 folhas. E 5?', steps: ['Direta: 3 · x = 5 · 90', '3x = 450 → x = 450 ÷ 3'], a: '150 folhas' }
-        ],
-        shortcuts: [
-          'Antes de multiplicar, pergunte: "Se eu dobrar um lado, o outro dobra ou cai pela metade?"',
-          'Diretamente proporcional → multiplica em cruz (X).',
-          'Inversamente proporcional → multiplica em linha reta (=).'
-        ],
-        quizzes: [
-          { q: '4 pães custam R$ 6. Quanto custam 8 pães?', a: 'R$ 12 (dobrou a quantidade)' },
-          { q: '2 pedreiros fazem um muro em 10 dias. E 4 pedreiros?', a: '5 dias (inversa: dobrou gente, cai pela metade o tempo)' },
-          { q: 'Se 5 L enchem 2 baldes, quantos L enchem 6 baldes?', a: '15 L' }
-        ],
-        simType: 'rule3'
-      },
+     
       {
         id: 'produtos-notaveis',
         track: 'base',
@@ -409,33 +523,7 @@
         ],
         simType: 'none'
       },
-      {
-        id: 'pitagoras',
-        track: 'base',
-        badge: 'a² = b² + c²',
-        title: 'Teorema de Pitágoras',
-        desc: 'Como achar a hipotenusa ou qualquer cateto de um triângulo retângulo.',
-        keywords: 'pitagoras triangulo retangulo hipotenusa cateto geometria',
-        summary5s: 'Só vale com ângulo de <strong>90°</strong>. O quadrado do <span class="text-coral font-bold">maior lado (hipotenusa)</span> é igual à soma dos quadrados dos <span class="text-blue-600 font-bold">catetos</span>.',
-        formulaHtml: `<span class="text-coral">a²</span> = <span class="text-blue-600">b²</span> + <span class="text-emerald-600">c²</span>`,
-        legend: 'Vermelho: Hipotenusa (de frente para o 90°) • Azul e Verde: Catetos',
-        examples: [
-          { q: 'Catetos 3 e 4. Achar hipotenusa', steps: ['a² = 3² + 4²', 'a² = 9 + 16 = 25', 'a = √25'], a: '5' },
-          { q: 'Catetos 6 e 8. Achar hipotenusa', steps: ['a² = 6² + 8² = 36 + 64 = 100', 'a = √100'], a: '10' },
-          { q: 'Hipotenusa 13 e cateto 5. Achar o outro', steps: ['13² = 5² + c² → 169 = 25 + c²', 'c² = 169 - 25 = 144', 'c = √144'], a: '12' }
-        ],
-        shortcuts: [
-          'Trio mágico mais famoso de prova: 3, 4 e 5 (e múltiplos: 6, 8, 10).',
-          'Outro trio clássico: 5, 12 e 13.',
-          'Procurando a hipotenusa? Soma. Procurando cateto? Subtrai.'
-        ],
-        quizzes: [
-          { q: 'Catetos 3 e 4 → hipotenusa vale quanto?', a: '5' },
-          { q: 'Hipotenusa 10 e cateto 6 → outro cateto vale quanto?', a: '8' },
-          { q: 'Catetos 9 e 12 → hipotenusa vale quanto?', a: '15 (é o trio 3-4-5 × 3)' }
-        ],
-        simType: 'pythagoras'
-      },
+      
       {
         id: 'logaritmo',
         track: 'adv',
@@ -733,7 +821,7 @@
           <div class="text-2xl sm:text-3xl font-black tracking-tight mb-2">${l.formulaHtml}</div>
           <p class="text-xs text-slate-500">${l.legend}</p>
         </div>
-
+${l.diagramHtml ? `<div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 mb-6 print-avoid">${l.diagramHtml}</div>` : ''}
         <div class="mb-6">
           <h2 class="text-lg font-bold text-navy mb-3">3 exemplos passo a passo</h2>
           <div class="grid md:grid-cols-3 gap-4 print-grid-3">${examplesHtml}</div>
