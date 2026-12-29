@@ -117,14 +117,19 @@
       </button>
 
       <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5 text-xs font-bold">
+          <button id="langPtBtn" type="button" onclick="setLang('pt')" class="px-2.5 py-1.5 rounded-lg bg-white text-navy shadow-sm">PT</button>
+          <button id="langItBtn" type="button" onclick="setLang('it')" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-navy">IT</button>
+        </div>
+
         <button id="printBtn" onclick="handlePrintA4()" class="hidden px-3 py-2 text-sm font-semibold rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition">
           Imprimir A4
         </button>
-        <button onclick="focusDiscoverSearch()" class="px-4 py-2 text-sm font-semibold rounded-xl bg-navy text-white hover:opacity-90 transition flex items-center gap-2">
+        <button id="discoverBtn" onclick="focusDiscoverSearch()" class="px-4 py-2 text-sm font-semibold rounded-xl bg-navy text-white hover:opacity-90 transition flex items-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
           </svg>
-          Descubra
+          <span id="discoverLabel">Descubra</span>
         </button>
       </div>
     </div>
@@ -136,13 +141,13 @@
     <!-- VIEW: HOME / DESCUBRA -->
     <section id="homeView">
       <div class="text-center max-w-2xl mx-auto mb-10 pt-2">
-        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emeraldBrand border border-emerald-200 mb-4">
+        <span id="heroBadge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emeraldBrand border border-emerald-200 mb-4">
           Estudo visual • 100% gratuito
         </span>
-        <h1 class="text-4xl sm:text-5xl font-black text-navy tracking-tight mb-3">
+        <h1 id="heroTitle" class="text-4xl sm:text-5xl font-black text-navy tracking-tight mb-3">
           Matemática sem enrolação.
         </h1>
-        <p class="text-slate-600 text-base sm:text-lg mb-7">
+        <p id="heroSubtitle" class="text-slate-600 text-base sm:text-lg mb-7">
           Explicações visuais em menos de 1 minuto para destravar antes da prova.
         </p>
 
@@ -162,29 +167,29 @@
 
       <div class="mb-10" id="trackBase">
         <div class="mb-4">
-          <h2 class="text-xl font-bold text-navy">Trilha Base Forte (8º–9º ano)</h2>
-          <p class="text-sm text-slate-500">O alicerce para nunca mais travar em contas básicas.</p>
+          <h2 id="baseTitle" class="text-xl font-bold text-navy">Trilha Base Forte (8º–9º ano)</h2>
+          <p id="baseDesc" class="text-sm text-slate-500">O alicerce para nunca mais travar em contas básicas.</p>
         </div>
         <div id="gridBase" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
       <div class="mb-6" id="trackAdv">
         <div class="mb-4">
-          <h2 class="text-xl font-bold text-navy">Trilha Avançada (Ensino Médio)</h2>
-          <p class="text-sm text-slate-500">Temas que caem muito em provas e vestibulares.</p>
+          <h2 id="advTitle" class="text-xl font-bold text-navy">Trilha Avançada (Ensino Médio)</h2>
+          <p id="advDesc" class="text-sm text-slate-500">Temas que caem muito em provas e vestibulares.</p>
         </div>
         <div id="gridAdv" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
       <p id="noResults" class="hidden text-center text-slate-500 py-10">
-        Nenhum tema encontrado para essa busca. Tente palavras como <strong>fração</strong>, <strong>porcentagem</strong>, <strong>raiz</strong> ou <strong>log</strong>.
+        Nenhum tema encontrado para essa busca.
       </p>
     </section>
 
     <!-- VIEW: AULA -->
     <section id="lessonView" class="hidden">
       <div class="mb-5 no-print">
-        <button onclick="goHome()" class="text-sm font-semibold text-slate-600 hover:text-navy flex items-center gap-1.5">
+        <button id="backBtn" onclick="goHome()" class="text-sm font-semibold text-slate-600 hover:text-navy flex items-center gap-1.5">
           ← Voltar para Descubra
         </button>
       </div>
@@ -198,14 +203,116 @@
     </section>
   </main>
 
-  <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500 no-print">
+  <footer id="footerText" class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500 no-print">
     <span class="font-bold text-navy">Lógica</span> <span class="font-bold text-emeraldBrand">Visual</span> — Explicações diretas para estudar sem travar.
   </footer>
 
-  <!-- Carrega o arquivo separado com as 15 aulas -->
-  <script src="./lessons.js"></script>
+  <script src="./lessons-pt.js"></script>
+  <script src="./lessons-it.js"></script>
 
   <script>
+    const ui = {
+      pt: {
+        htmlLang: 'pt-BR',
+        badge: 'Estudo visual • 100% gratuito',
+        h1: 'Matemática sem enrolação.',
+        sub: 'Explicações visuais em menos de 1 minuto para destravar antes da prova.',
+        placeholder: 'O que você quer entender hoje? Ex: porcentagem, fração, potência, log...',
+        baseTitle: 'Trilha Base Forte (8º–9º ano)',
+        baseDesc: 'O alicerce para nunca mais travar em contas básicas.',
+        advTitle: 'Trilha Avançada (Ensino Médio)',
+        advDesc: 'Temas que caem muito em provas e vestibulares.',
+        print: 'Imprimir A4',
+        discover: 'Descubra',
+        back: '← Voltar para Descubra',
+        noResults: 'Nenhum tema encontrado para essa busca. Tente palavras como <strong>fração</strong>, <strong>porcentagem</strong>, <strong>raiz</strong> ou <strong>log</strong>.',
+        summary5s: 'Resumo de 5 segundos',
+        examplesTitle: '3 exemplos passo a passo',
+        exampleLabel: 'Exemplo',
+        answerLabel: 'Resposta',
+        shortcutsTitle: '3 atalhos para não esquecer',
+        quizTitle: 'Mini-quiz rápido',
+        showAnswer: 'Ver resposta',
+        footer: '<span class="font-bold text-navy">Lógica</span> <span class="font-bold text-emeraldBrand">Visual</span> — Explicações diretas para estudar sem travar.',
+        levels: { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' }
+      },
+      it: {
+        htmlLang: 'it',
+        badge: 'Studio visivo • 100% gratuito',
+        h1: 'Matematica senza giri di parole.',
+        sub: 'Spiegazioni visive in meno di 1 minuto prima della verifica.',
+        placeholder: 'Cosa vuoi capire oggi? Es: percentuali, frazioni, potenze, log...',
+        baseTitle: 'Percorso Base (Scuola media)',
+        baseDesc: 'Le basi per non bloccarti più sui calcoli essenziali.',
+        advTitle: 'Percorso Avanzato (Scuola superiore)',
+        advDesc: 'Argomenti frequenti in verifiche ed esami.',
+        print: 'Stampa A4',
+        discover: 'Scopri',
+        back: '← Torna a Scopri',
+        noResults: 'Nessun argomento trovato. Prova parole come <strong>frazioni</strong>, <strong>percentuali</strong>, <strong>radici</strong> o <strong>log</strong>.',
+        summary5s: 'Riassunto in 5 secondi',
+        examplesTitle: '3 esempi passo dopo passo',
+        exampleLabel: 'Esempio',
+        answerLabel: 'Risposta',
+        shortcutsTitle: '3 scorciatoie da ricordare',
+        quizTitle: 'Mini-quiz rapido',
+        showAnswer: 'Mostra risposta',
+        footer: '<span class="font-bold text-navy">Lógica</span> <span class="font-bold text-emeraldBrand">Visual</span> — Spiegazioni dirette per studiare senza intoppi.',
+        levels: { easy: 'Facile', medium: 'Medio', hard: 'Difficile' }
+      }
+    };
+
+    let currentLang = localStorage.getItem('lv_lang') === 'it' ? 'it' : 'pt';
+    let currentLessonId = null;
+
+    function getLessons() {
+      return currentLang === 'it' ? lessonsIt : lessonsPt;
+    }
+
+    function levelBadgeHtml(level) {
+      const t = ui[currentLang].levels;
+      if (level === 'hard') return `<span class="text-[11px] font-bold uppercase tracking-wide text-coral">${t.hard}</span>`;
+      if (level === 'medium') return `<span class="text-[11px] font-bold uppercase tracking-wide text-amber-500">${t.medium}</span>`;
+      return `<span class="text-[11px] font-bold uppercase tracking-wide text-emeraldBrand">${t.easy}</span>`;
+    }
+
+    function applyUiTexts() {
+      const t = ui[currentLang];
+      document.documentElement.lang = t.htmlLang;
+      document.getElementById('heroBadge').textContent = t.badge;
+      document.getElementById('heroTitle').textContent = t.h1;
+      document.getElementById('heroSubtitle').textContent = t.sub;
+      document.getElementById('searchInput').placeholder = t.placeholder;
+      document.getElementById('baseTitle').textContent = t.baseTitle;
+      document.getElementById('baseDesc').textContent = t.baseDesc;
+      document.getElementById('advTitle').textContent = t.advTitle;
+      document.getElementById('advDesc').textContent = t.advDesc;
+      document.getElementById('printBtn').textContent = t.print;
+      document.getElementById('discoverLabel').textContent = t.discover;
+      document.getElementById('backBtn').textContent = t.back;
+      document.getElementById('noResults').innerHTML = t.noResults;
+      document.getElementById('footerText').innerHTML = t.footer;
+
+      const ptBtn = document.getElementById('langPtBtn');
+      const itBtn = document.getElementById('langItBtn');
+      ptBtn.className = currentLang === 'pt'
+        ? 'px-2.5 py-1.5 rounded-lg bg-white text-navy shadow-sm'
+        : 'px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-navy';
+      itBtn.className = currentLang === 'it'
+        ? 'px-2.5 py-1.5 rounded-lg bg-white text-navy shadow-sm'
+        : 'px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-navy';
+    }
+
+    function setLang(lang) {
+      currentLang = lang === 'it' ? 'it' : 'pt';
+      localStorage.setItem('lv_lang', currentLang);
+      applyUiTexts();
+      renderCards(document.getElementById('searchInput').value);
+      if (!document.getElementById('lessonView').classList.contains('hidden') && currentLessonId) {
+        openLesson(currentLessonId);
+      }
+    }
+
     function handlePrintA4() {
       window.print();
     }
@@ -219,7 +326,7 @@
 
       let baseCount = 0, advCount = 0;
 
-      lessons.forEach(l => {
+      getLessons().forEach(l => {
         const hay = `${l.title} ${l.desc} ${l.keywords} ${l.badge}`.toLowerCase();
         if (q && !hay.includes(q)) return;
 
@@ -228,7 +335,7 @@
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-navy font-mono text-xs font-bold">${l.badge}</span>
-                <span class="text-[11px] font-bold uppercase tracking-wide text-emeraldBrand">Disponível</span>
+                ${levelBadgeHtml(l.level || 'easy')}
               </div>
               <h3 class="font-bold text-navy text-base mb-1.5 group-hover:text-emeraldBrand transition">${l.title}</h3>
               <p class="text-sm text-slate-500 leading-snug">${l.desc}</p>
@@ -250,11 +357,11 @@
     }
 
     function filterTopics() {
-      const val = document.getElementById('searchInput').value;
-      renderCards(val);
+      renderCards(document.getElementById('searchInput').value);
     }
 
     function goHome() {
+      currentLessonId = null;
       document.getElementById('lessonView').classList.add('hidden');
       document.getElementById('homeView').classList.remove('hidden');
       document.getElementById('printBtn').classList.add('hidden');
@@ -276,68 +383,66 @@
       if (type === 'power') {
         return `
           <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 no-print">
-            <h3 class="font-bold text-navy mb-3">Simulador rápido de Potência</h3>
+            <h3 class="font-bold text-navy mb-3">Simulador / Simulatore</h3>
             <div class="flex flex-wrap items-center gap-3">
               <input id="simA" type="number" value="2" class="w-24 px-3 py-2 rounded-xl border border-slate-300 bg-white" />
-              <span class="font-bold">elevado a</span>
+              <span class="font-bold">^</span>
               <input id="simB" type="number" value="3" class="w-24 px-3 py-2 rounded-xl border border-slate-300 bg-white" />
-              <button onclick="document.getElementById('simOut').textContent = Math.pow(Number(simA.value), Number(simB.value))" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold">Calcular</button>
-              <span class="font-bold text-indigo-700 text-lg">= <span id="simOut">8</span></span>
+              <button onclick="document.getElementById('simOut').textContent = Math.pow(Number(simA.value), Number(simB.value))" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold">=</button>
+              <span class="font-bold text-indigo-700 text-lg"><span id="simOut">8</span></span>
             </div>
           </div>`;
       }
       if (type === 'root') {
         return `
           <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 no-print">
-            <h3 class="font-bold text-navy mb-3">Simulador rápido de Raiz Quadrada</h3>
+            <h3 class="font-bold text-navy mb-3">√</h3>
             <div class="flex flex-wrap items-center gap-3">
-              <span class="font-bold">√</span>
               <input id="simR" type="number" value="49" min="0" class="w-28 px-3 py-2 rounded-xl border border-slate-300 bg-white" />
-              <button onclick="document.getElementById('simOut').textContent = Number(simR.value) >= 0 ? Math.sqrt(Number(simR.value)) : 'Inválido'" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold">Calcular</button>
-              <span class="font-bold text-indigo-700 text-lg">= <span id="simOut">7</span></span>
+              <button onclick="document.getElementById('simOut').textContent = Number(simR.value) >= 0 ? Math.sqrt(Number(simR.value)) : 'Erro'" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold">=</button>
+              <span class="font-bold text-indigo-700 text-lg"><span id="simOut">7</span></span>
             </div>
           </div>`;
       }
       if (type === 'percent') {
         return `
           <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 no-print">
-            <h3 class="font-bold text-navy mb-3">Simulador rápido de Porcentagem</h3>
+            <h3 class="font-bold text-navy mb-3">%</h3>
             <div class="flex flex-wrap items-center gap-3">
               <input id="simP" type="number" value="15" class="w-24 px-3 py-2 rounded-xl border border-slate-300 bg-white" />
-              <span class="font-bold">% de</span>
+              <span class="font-bold">%</span>
               <input id="simV" type="number" value="200" class="w-28 px-3 py-2 rounded-xl border border-slate-300 bg-white" />
-              <button onclick="document.getElementById('simOut').textContent = ((Number(simP.value)/100)*Number(simV.value)).toFixed(2).replace(/\\.00$/,'')" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold">Calcular</button>
-              <span class="font-bold text-emerald-700 text-lg">= <span id="simOut">30</span></span>
+              <button onclick="document.getElementById('simOut').textContent = ((Number(simP.value)/100)*Number(simV.value)).toFixed(2).replace(/\\.00$/,'')" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold">=</button>
+              <span class="font-bold text-emerald-700 text-lg"><span id="simOut">30</span></span>
             </div>
           </div>`;
       }
       if (type === 'fraction') {
         return `
           <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 no-print">
-            <h3 class="font-bold text-navy mb-3">Simulador de Frações (a/b + c/d)</h3>
+            <h3 class="font-bold text-navy mb-3">a/b + c/d</h3>
             <div class="flex flex-wrap items-center gap-2">
               <input id="f1" type="number" value="1" class="w-16 px-2 py-2 rounded-xl border border-slate-300 bg-white text-center" /> /
               <input id="f2" type="number" value="2" class="w-16 px-2 py-2 rounded-xl border border-slate-300 bg-white text-center" />
               <span class="font-bold mx-1">+</span>
               <input id="f3" type="number" value="1" class="w-16 px-2 py-2 rounded-xl border border-slate-300 bg-white text-center" /> /
               <input id="f4" type="number" value="3" class="w-16 px-2 py-2 rounded-xl border border-slate-300 bg-white text-center" />
-              <button onclick="calcFrac()" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold ml-1">Somar</button>
-              <span class="font-bold text-indigo-700 text-lg ml-1">= <span id="simOut">5/6</span></span>
+              <button onclick="calcFrac()" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold ml-1">=</button>
+              <span class="font-bold text-indigo-700 text-lg ml-1"><span id="simOut">5/6</span></span>
             </div>
           </div>`;
       }
       if (type === 'rule3') {
         return `
           <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 no-print">
-            <h3 class="font-bold text-navy mb-3">Simulador de Regra de Três (Direta)</h3>
+            <h3 class="font-bold text-navy mb-3">a → b | c → x</h3>
             <div class="flex flex-wrap items-center gap-2">
               <input id="rA" type="number" value="2" class="w-20 px-2 py-2 rounded-xl border border-slate-300 bg-white text-center" />
               <span class="font-bold">→</span>
               <input id="rB" type="number" value="10" class="w-20 px-2 py-2 rounded-xl border border-slate-300 bg-white text-center" />
               <span class="mx-2 text-slate-400">|</span>
               <input id="rC" type="number" value="5" class="w-20 px-2 py-2 rounded-xl border border-slate-300 bg-white text-center" />
-              <span class="font-bold">→ x</span>
-              <button onclick="calcRule3()" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold ml-1">Calcular</button>
+              <button onclick="calcRule3()" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold ml-1">x</button>
               <span class="font-bold text-indigo-700 text-lg ml-1">x = <span id="simOut">25</span></span>
             </div>
           </div>`;
@@ -345,13 +450,11 @@
       if (type === 'pythagoras') {
         return `
           <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 no-print">
-            <h3 class="font-bold text-navy mb-3">Simulador de Pitágoras (achar Hipotenusa)</h3>
+            <h3 class="font-bold text-navy mb-3">a² = b² + c²</h3>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="font-bold text-sm">Cateto b:</span>
               <input id="pB" type="number" value="3" min="0" class="w-20 px-2 py-2 rounded-xl border border-slate-300 bg-white text-center" />
-              <span class="font-bold text-sm">Cateto c:</span>
               <input id="pC" type="number" value="4" min="0" class="w-20 px-2 py-2 rounded-xl border border-slate-300 bg-white text-center" />
-              <button onclick="calcPit()" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold ml-1">Calcular</button>
+              <button onclick="calcPit()" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold ml-1">a</button>
               <span class="font-bold text-coral text-lg ml-1">a = <span id="simOut">5</span></span>
             </div>
           </div>`;
@@ -359,14 +462,12 @@
       if (type === 'log') {
         return `
           <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 no-print">
-            <h3 class="font-bold text-navy mb-3">Simulador rápido de Logaritmo</h3>
+            <h3 class="font-bold text-navy mb-3">log</h3>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="font-bold">Base</span>
               <input id="logB" type="number" value="2" min="2" class="w-20 px-2 py-2 rounded-xl border border-slate-300 bg-white text-center" />
-              <span class="font-bold">Alvo</span>
               <input id="logN" type="number" value="8" min="1" class="w-24 px-2 py-2 rounded-xl border border-slate-300 bg-white text-center" />
-              <button onclick="document.getElementById('simOut').textContent = (Math.log(Number(logN.value))/Math.log(Number(logB.value))).toFixed(3).replace(/\\.?0+$/,'')" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold">Calcular</button>
-              <span class="font-bold text-emerald-700 text-lg">= <span id="simOut">3</span></span>
+              <button onclick="document.getElementById('simOut').textContent = (Math.log(Number(logN.value))/Math.log(Number(logB.value))).toFixed(3).replace(/\\.?0+$/,'')" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white font-semibold">=</button>
+              <span class="font-bold text-emerald-700 text-lg"><span id="simOut">3</span></span>
             </div>
           </div>`;
       }
@@ -381,7 +482,7 @@
 
     function calcFrac() {
       const a = Number(f1.value), b = Number(f2.value), c = Number(f3.value), d = Number(f4.value);
-      if (b === 0 || d === 0) { document.getElementById('simOut').textContent = 'Erro (÷0)'; return; }
+      if (b === 0 || d === 0) { document.getElementById('simOut').textContent = 'Erro'; return; }
       const num = a * d + c * b;
       const den = b * d;
       const g = gcd(num, den);
@@ -390,7 +491,7 @@
 
     function calcRule3() {
       const a = Number(rA.value), b = Number(rB.value), c = Number(rC.value);
-      if (a === 0) { document.getElementById('simOut').textContent = 'Erro (÷0)'; return; }
+      if (a === 0) { document.getElementById('simOut').textContent = 'Erro'; return; }
       const x = (b * c) / a;
       document.getElementById('simOut').textContent = Number.isInteger(x) ? x : x.toFixed(2).replace(/\.00$/, '');
     }
@@ -402,9 +503,13 @@
     }
 
     function openLesson(id) {
-      const idx = lessons.findIndex(l => l.id === id);
-      const l = lessons[idx];
+      const list = getLessons();
+      const idx = list.findIndex(l => l.id === id);
+      const l = list[idx];
       if (!l) return;
+
+      currentLessonId = l.id;
+      const t = ui[currentLang];
 
       document.getElementById('homeView').classList.add('hidden');
       document.getElementById('lessonView').classList.remove('hidden');
@@ -412,19 +517,19 @@
 
       const examplesHtml = l.examples.map((ex, i) => `
         <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 print-avoid">
-          <div class="text-xs font-bold text-slate-400 uppercase mb-1">Exemplo ${i + 1}</div>
+          <div class="text-xs font-bold text-slate-400 uppercase mb-1">${t.exampleLabel} ${i + 1}</div>
           <div class="font-bold text-navy text-lg mb-2">${ex.q}</div>
           <ul class="text-sm text-slate-600 space-y-1 mb-2 list-disc list-inside">
             ${ex.steps.map(s => `<li>${s}</li>`).join('')}
           </ul>
-          <div class="text-sm font-bold text-emeraldBrand">Resposta: ${ex.a}</div>
+          <div class="text-sm font-bold text-emeraldBrand">${t.answerLabel}: ${ex.a}</div>
         </div>`).join('');
 
       const quizHtml = l.quizzes.map((qz, i) => `
         <div class="p-4 rounded-2xl border border-slate-200 bg-white">
           <div class="font-semibold text-navy mb-2">${i + 1}. ${qz.q}</div>
           <button onclick="document.getElementById('qa${i}').classList.toggle('hidden')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-navy">
-            Ver resposta
+            ${t.showAnswer}
           </button>
           <div id="qa${i}" class="hidden mt-2 text-sm font-bold text-emeraldBrand quiz-answer">
             ${qz.a}
@@ -433,13 +538,16 @@
 
       document.getElementById('lessonContent').innerHTML = `
         <div class="mb-6">
-          <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-navy font-mono text-xs font-bold mb-2">${l.badge}</span>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-navy font-mono text-xs font-bold">${l.badge}</span>
+            ${levelBadgeHtml(l.level || 'easy')}
+          </div>
           <h1 class="text-3xl sm:text-4xl font-black text-navy tracking-tight mb-2">${l.title}</h1>
           <p class="text-slate-600">${l.desc}</p>
         </div>
 
         <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 mb-6 print-avoid">
-          <div class="text-xs font-bold uppercase tracking-wide text-emeraldBrand mb-1">Resumo de 5 segundos</div>
+          <div class="text-xs font-bold uppercase tracking-wide text-emeraldBrand mb-1">${t.summary5s}</div>
           <p class="text-base text-slate-800">${l.summary5s}</p>
         </div>
 
@@ -451,12 +559,12 @@
         ${l.diagramHtml ? `<div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 mb-6 print-avoid">${l.diagramHtml}</div>` : ''}
 
         <div class="mb-6">
-          <h2 class="text-lg font-bold text-navy mb-3">3 exemplos passo a passo</h2>
+          <h2 class="text-lg font-bold text-navy mb-3">${t.examplesTitle}</h2>
           <div class="grid md:grid-cols-3 gap-4 print-grid-3">${examplesHtml}</div>
         </div>
 
         <div class="p-5 rounded-2xl bg-navy text-white mb-6 print-avoid">
-          <div class="text-xs font-bold uppercase tracking-wide text-gold mb-2">3 atalhos para não esquecer</div>
+          <div class="text-xs font-bold uppercase tracking-wide text-gold mb-2">${t.shortcutsTitle}</div>
           <ul class="space-y-1.5 text-sm list-disc list-inside text-slate-100">
             ${l.shortcuts.map(s => `<li>${s}</li>`).join('')}
           </ul>
@@ -465,13 +573,13 @@
         ${buildSimulator(l.simType)}
 
         <div class="mt-6 no-print">
-          <h2 class="text-lg font-bold text-navy mb-3">Mini-quiz rápido</h2>
+          <h2 class="text-lg font-bold text-navy mb-3">${t.quizTitle}</h2>
           <div class="grid md:grid-cols-3 gap-3 print-grid-3">${quizHtml}</div>
         </div>
       `;
 
-      const prev = lessons[(idx - 1 + lessons.length) % lessons.length];
-      const next = lessons[(idx + 1) % lessons.length];
+      const prev = list[(idx - 1 + list.length) % list.length];
+      const next = list[(idx + 1) % list.length];
       const prevBtn = document.getElementById('prevLessonBtn');
       const nextBtn = document.getElementById('nextLessonBtn');
       prevBtn.textContent = `← ${prev.title}`;
@@ -482,6 +590,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    applyUiTexts();
     renderCards();
   </script>
 </body>
