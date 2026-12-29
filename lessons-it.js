@@ -2,7 +2,7 @@ const lessonsIt = [
   {
     id: 'potenciacao',
     track: 'base',
-    level: 'fácil',
+    level: 'easy',
     badge: '2³ = 8',
     title: 'Potenze: come si calcolano',
     desc: 'Base, esponente zero, numeri negativi e scorciatoie rapide.',
@@ -30,7 +30,7 @@ const lessonsIt = [
   {
     id: 'radiciacao',
     track: 'base',
-    level: 'fácil',
+    level: 'easy',
     badge: '√16 = 4',
     title: 'Radici: come risolverle',
     desc: 'L’operazione inversa della potenza spiegata in modo semplice.',
@@ -58,7 +58,7 @@ const lessonsIt = [
   {
     id: 'equacao1',
     track: 'base',
-    level: 'médio',
+    level: 'medium',
     badge: '2x + 4 = 10',
     title: 'Equazioni di 1° grado: come risolverle',
     desc: 'Passo dopo passo visivo per isolare la x senza sbagliare i segni.',
@@ -104,7 +104,7 @@ const lessonsIt = [
   {
     id: 'sistemas',
     track: 'base',
-    level: 'médio',
+    level: 'medium',
     badge: 'x + y = 7',
     title: 'Sistemi di equazioni: come risolverli',
     desc: 'Elimina una lettera sommando le righe come in una normale operazione.',
@@ -138,7 +138,7 @@ const lessonsIt = [
   {
     id: 'porcentagem',
     track: 'base',
-    level: 'fácil',
+    level: 'easy',
     badge: '20% = 0,2',
     title: 'Percentuali: come calcolarle',
     desc: 'Trucco del 10%, proporzione, aumento e sconto rapido.',
@@ -166,7 +166,7 @@ const lessonsIt = [
   {
     id: 'fracoes',
     track: 'base',
-    level: 'fácil',
+    level: 'easy',
     badge: '½ + ¼',
     title: 'Operazioni con le frazioni',
     desc: 'Somma, moltiplicazione e divisione con frazioni nel modo giusto.',
@@ -213,7 +213,7 @@ const lessonsIt = [
   {
     id: 'regra-de-tres',
     track: 'base',
-    level: 'médio',
+    level: 'medium',
     badge: '2 → 10 | 5 → x',
     title: 'Regola del tre semplice',
     desc: 'Confronta due grandezze in colonne e trova la x senza ricordare formule.',
@@ -255,7 +255,7 @@ const lessonsIt = [
   {
     id: 'produtos-notaveis',
     track: 'base',
-    level: 'médio',
+    level: 'medium',
     badge: '(a + b)²',
     title: 'Prodotti notevoli: quadrato del binomio',
     desc: 'Perché (a + b)² non è mai a² + b² — spiegato in modo indimenticabile.',
@@ -283,7 +283,7 @@ const lessonsIt = [
   {
     id: 'pitagoras',
     track: 'base',
-    level: 'médio',
+    level: 'medium',
     badge: 'a² = b² + c²',
     title: 'Teorema di Pitagora',
     desc: 'La relazione tra i lati di un triangolo rettangolo (con angolo di 90°).',
@@ -325,7 +325,7 @@ const lessonsIt = [
   {
     id: 'logaritmo',
     track: 'adv',
-    level: 'difícil',
+    level: 'hard',
     badge: 'log₂ 8 = 3',
     title: 'Logaritmi: come si fanno',
     desc: 'Scopri l’esponente nascosto in 5 secondi.',
@@ -353,7 +353,7 @@ const lessonsIt = [
   {
     id: 'log-prop',
     track: 'adv',
-    level: 'difícil',
+    level: 'hard',
     badge: 'log(a·b)',
     title: 'Proprietà dei logaritmi',
     desc: 'Il prodotto diventa somma, la divisione diventa differenza e l’esponente scende davanti.',
@@ -381,7 +381,7 @@ const lessonsIt = [
   {
     id: 'funcao-afim',
     track: 'adv',
-    level: 'médio',
+    level: 'medium',
     badge: 'f(x) = mx + q',
     title: 'Funzione lineare: retta, m e q',
     desc: 'Forma generale, pendenza (m), intercetta su y (q) e zero della funzione.',
@@ -424,7 +424,7 @@ const lessonsIt = [
   {
     id: 'funcao-quadratica',
     track: 'adv',
-    level: 'difícil',
+    level: 'hard',
     badge: 'ax² + bx + c',
     title: 'Funzione quadratica e formula risolutiva',
     desc: 'Coefficienti, parabola, delta, radice doppia e somma e prodotto.',
@@ -469,7 +469,7 @@ const lessonsIt = [
   {
     id: 'trigonometria',
     track: 'adv',
-    level: 'difícil',
+    level: 'hard',
     badge: 'sen • cos • tg',
     title: 'Rapporti trigonometrici (triangolo rettangolo)',
     desc: 'Seno, coseno e tangente con trucco chiaro per non scambiare i cateti.',
@@ -513,7 +513,7 @@ const lessonsIt = [
   {
     id: 'pa',
     track: 'adv',
-    level: 'médio',
+    level: 'medium',
     badge: 'aₙ = a₁ + (n−1)d',
     title: 'Progressione aritmetica (PA)',
     desc: 'Termine generale, ragione e somma dei termini passo dopo passo.',
@@ -556,7 +556,7 @@ const lessonsIt = [
   {
     id: 'mmc-mdc',
     track: 'base',
-    level: 'fácil',
+    level: 'easy',
     badge: 'mcm • MCD',
     title: 'mcm e MCD: cosa significano e quando usarli',
     desc: 'Minimo comune multiplo e massimo comun divisore spiegati senza imparare a memoria.',
@@ -597,7 +597,7 @@ const lessonsIt = [
   {
     id: 'decimais-dizimas',
     track: 'base',
-    level: 'fácil',
+    level: 'easy',
     badge: '0,333... = ⅓',
     title: 'Numeri decimali e periodici',
     desc: 'Virgola allineata, moltiplicazione per 10/100 e ritorno alla frazione.',
@@ -631,7 +631,7 @@ const lessonsIt = [
   {
     id: 'razao-proporcao',
     track: 'base',
-    level: 'fácil',
+    level: 'easy',
     badge: 'a/b = c/d',
     title: 'Rapporto e proporzione',
     desc: 'Differenza tra rapporto e proporzione, medi ed estremi e scale.',
@@ -669,7 +669,7 @@ const lessonsIt = [
   {
     id: 'areas-planas',
     track: 'base',
-    level: 'fácil',
+    level: 'easy',
     badge: 'Layout Visivo',
     title: 'Aree di figure piane',
     desc: 'Ogni figura con il proprio disegno e gli elementi identificati.',
@@ -736,7 +736,7 @@ const lessonsIt = [
   {
     id: 'angulos-paralelas',
     track: 'base',
-    level: 'fácil',
+    level: 'easy',
     badge: 'Mappa Visiva',
     title: 'Angoli e rette parallele',
     desc: 'Layout visivo per opposti al vertice, supplementari, corrispondenti e alterni.',
@@ -781,7 +781,7 @@ const lessonsIt = [
   {
     id: 'pg',
     track: 'adv',
-    level: 'médio',
+    level: 'medium',
     badge: 'aₙ = a₁ · qⁿ⁻¹',
     title: 'Progressione geometrica (PG)',
     desc: 'Moltiplicazione successiva, ragione negativa e somma finita.',
@@ -822,7 +822,7 @@ const lessonsIt = [
   {
     id: 'funcao-exponencial',
     track: 'adv',
-    level: 'difícil',
+    level: 'hard',
     badge: 'f(x) = aˣ',
     title: 'Funzione esponenziale',
     desc: 'Condizioni della base, grafici crescente/decrescente ed esponente zero.',
@@ -873,7 +873,7 @@ const lessonsIt = [
   {
     id: 'combinatoria',
     track: 'adv',
-    level: 'difícil',
+    level: 'hard',
     badge: 'PFC • P • C',
     title: 'Calcolo combinatorio: principio moltiplicativo, permutazioni e combinazioni',
     desc: 'Quando l’ordine conta, quando non conta e come gestire le ripetizioni.',
@@ -916,7 +916,7 @@ const lessonsIt = [
   {
     id: 'probabilidade',
     track: 'adv',
-    level: 'médio',
+    level: 'medium',
     badge: 'P = fav / poss',
     title: 'Probabilità di base',
     desc: 'Spazio campionario, eventi incompatibili (somma) e indipendenti (prodotto).',
@@ -957,7 +957,7 @@ const lessonsIt = [
   {
     id: 'estatistica',
     track: 'adv',
-    level: 'fácil',
+    level: 'easy',
     badge: 'Media • Moda • Mediana',
     title: 'Statistica: media, moda e mediana',
     desc: 'Sintesi dei dati e calcolo della mediana con numero pari di elementi.',
