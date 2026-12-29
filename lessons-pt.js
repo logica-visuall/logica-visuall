@@ -2,6 +2,7 @@ const lessonsPt = [
   {
     id: 'potenciacao',
     track: 'base',
+    level: 'fácil',
     badge: '2³ = 8',
     title: 'Potenciação: como fazer',
     desc: 'Base, expoente zero, número negativo e atalhos rápidos.',
@@ -29,6 +30,7 @@ const lessonsPt = [
   {
     id: 'radiciacao',
     track: 'base',
+    level: 'fácil',
     badge: '√16 = 4',
     title: 'Radiciação (raízes): como resolver',
     desc: 'A operação inversa da potência explicada de um jeito simples.',
@@ -56,6 +58,7 @@ const lessonsPt = [
   {
     id: 'equacao1',
     track: 'base',
+    level: 'médio',
     badge: '2x + 4 = 10',
     title: 'Equação do 1º grau: como resolver',
     desc: 'Passo a passo visual para isolar o x sem errar sinal.',
@@ -101,6 +104,7 @@ const lessonsPt = [
   {
     id: 'sistemas',
     track: 'base',
+    level: 'médio',
     badge: 'x + y = 7',
     title: 'Sistemas de equações: como resolver',
     desc: 'Cancele uma letra somando as linhas como numa conta normal.',
@@ -134,6 +138,7 @@ const lessonsPt = [
   {
     id: 'porcentagem',
     track: 'base',
+    level: 'fácil',
     badge: '20% = 0,2',
     title: 'Porcentagem: como calcular',
     desc: 'Truque dos 10%, regra de três, aumento e desconto rápido.',
@@ -161,6 +166,7 @@ const lessonsPt = [
   {
     id: 'fracoes',
     track: 'base',
+    level: 'fácil',
     badge: '½ + ¼',
     title: 'Operações com frações: como resolver',
     desc: 'Soma, multiplicação e divisão com frações em pé, do jeito certo.',
@@ -207,6 +213,7 @@ const lessonsPt = [
   {
     id: 'regra-de-tres',
     track: 'base',
+    level: 'médio',
     badge: '2 → 10 | 5 → x',
     title: 'Regra de três simples',
     desc: 'Compare duas grandezas em colunas e ache o x sem decorar fórmula.',
@@ -248,6 +255,7 @@ const lessonsPt = [
   {
     id: 'produtos-notaveis',
     track: 'base',
+    level: 'médio',
     badge: '(a + b)²',
     title: 'Produtos notáveis: quadrado da soma',
     desc: 'Por que (a + b)² nunca é a² + b² — explicado de um jeito que não esquece.',
@@ -275,6 +283,7 @@ const lessonsPt = [
   {
     id: 'pitagoras',
     track: 'base',
+    level: 'médio',
     badge: 'a² = b² + c²',
     title: 'Teorema de Pitágoras',
     desc: 'A relação dos lados de um triângulo retângulo (com ângulo de 90°).',
@@ -316,6 +325,7 @@ const lessonsPt = [
   {
     id: 'logaritmo',
     track: 'adv',
+    level: 'difícil',
     badge: 'log₂ 8 = 3',
     title: 'Logaritmo: como fazer',
     desc: 'Descubra o expoente escondido em 5 segundos.',
@@ -343,6 +353,7 @@ const lessonsPt = [
   {
     id: 'log-prop',
     track: 'adv',
+    level: 'difícil',
     badge: 'log(a·b)',
     title: 'Propriedades do Logaritmo',
     desc: 'Multiplicação vira soma, divisão vira subtração e regra do tombamento.',
@@ -370,6 +381,7 @@ const lessonsPt = [
   {
     id: 'funcao-afim',
     track: 'adv',
+    level: 'médio',
     badge: 'f(x) = ax + b',
     title: 'Função do 1º grau: reta, a e b',
     desc: 'Forma geral, inclinação (a), intercepto em y (b) e raiz da função.',
@@ -412,6 +424,7 @@ const lessonsPt = [
   {
     id: 'funcao-quadratica',
     track: 'adv',
+    level: 'difícil',
     badge: 'ax² + bx + c',
     title: 'Função quadrática e Bhaskara',
     desc: 'Coeficientes, parábola, delta, raiz dupla e soma e produto.',
@@ -456,6 +469,7 @@ const lessonsPt = [
   {
     id: 'trigonometria',
     track: 'adv',
+    level: 'difícil',
     badge: 'sen • cos • tg',
     title: 'Razões trigonométricas (triângulo retângulo)',
     desc: 'Seno, cosseno e tangente com macete claro para não trocar os catetos.',
@@ -499,6 +513,7 @@ const lessonsPt = [
   {
     id: 'pa',
     track: 'adv',
+    level: 'médio',
     badge: 'aₙ = a₁ + (n−1)r',
     title: 'Progressão aritmética (PA)',
     desc: 'Termo geral, razão e soma dos termos com passo a passo detalhado.',
@@ -541,6 +556,7 @@ const lessonsPt = [
   {
     id: 'mmc-mdc',
     track: 'base',
+    level: 'fácil',
     badge: 'MMC • MDC',
     title: 'MMC e MDC: o que significam e quando usar',
     desc: 'Mínimo Múltiplo Comum e Máximo Divisor Comum explicados sem decoreba.',
@@ -581,6 +597,7 @@ const lessonsPt = [
   {
     id: 'decimais-dizimas',
     track: 'base',
+    level: 'fácil',
     badge: '0,333... = ⅓',
     title: 'Números decimais e dízimas periódicas',
     desc: 'Vírgula alinhada, multiplicação por 10/100 e como voltar para fração.',
@@ -614,6 +631,7 @@ const lessonsPt = [
   {
     id: 'razao-proporcao',
     track: 'base',
+    level: 'fácil',
     badge: 'a/b = c/d',
     title: 'Razão e proporção',
     desc: 'Diferença entre razão e proporção, meios e extremos e escalas.',
@@ -651,6 +669,7 @@ const lessonsPt = [
   {
     id: 'areas-planas',
     track: 'base',
+    level: 'fácil',
     badge: 'Layout Visual',
     title: 'Áreas de figuras planas',
     desc: 'Cada figura com seu próprio desenho e elementos identificados.',
@@ -717,6 +736,7 @@ const lessonsPt = [
   {
     id: 'angulos-paralelas',
     track: 'base',
+    level: 'fácil',
     badge: 'Mapa Visual',
     title: 'Ângulos e retas paralelas',
     desc: 'Layout visual para OPV, suplementares, correspondentes e alternos.',
@@ -761,6 +781,7 @@ const lessonsPt = [
   {
     id: 'pg',
     track: 'adv',
+    level: 'médio',
     badge: 'aₙ = a₁ · qⁿ⁻¹',
     title: 'Progressão geométrica (PG)',
     desc: 'Multiplicação sucessiva, razão negativa e soma finita.',
@@ -801,6 +822,7 @@ const lessonsPt = [
   {
     id: 'funcao-exponencial',
     track: 'adv',
+    level: 'difícil',
     badge: 'f(x) = aˣ',
     title: 'Função exponencial',
     desc: 'Condições da base, gráficos crescente/decrescente e expoente zero.',
@@ -851,6 +873,7 @@ const lessonsPt = [
   {
     id: 'combinatoria',
     track: 'adv',
+    level: 'difícil',
     badge: 'PFC • P • C',
     title: 'Análise combinatória: PFC, permutação e combinação',
     desc: 'Quando a ordem importa, quando não importa e como tratar repetições.',
@@ -893,6 +916,7 @@ const lessonsPt = [
   {
     id: 'probabilidade',
     track: 'adv',
+    level: 'médio',
     badge: 'P = fav / tot',
     title: 'Probabilidade básica',
     desc: 'Espaço amostral, eventos disjuntos (soma) e independentes (multiplicação).',
@@ -933,6 +957,7 @@ const lessonsPt = [
   {
     id: 'estatistica',
     track: 'adv',
+    level: 'fácil',
     badge: 'Média • Moda • Mediana',
     title: 'Estatística: média, moda e mediana',
     desc: 'Resumo de dados e cálculo da mediana com quantidade par.',
