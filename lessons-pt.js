@@ -1,4 +1,4 @@
-const lessons = [
+const lessonsPt = [
   {
     id: 'potenciacao',
     track: 'base',
