@@ -271,19 +271,9 @@
 
     function levelBadgeHtml(level) {
       const t = ui[currentLang].levels;
-      const v = (level || '').toLowerCase();
-      if (v === 'difícil' || v === 'hard' || v === 'difficile') {
-    return `<span class="text-[11px] font-bold uppercase tracking-wide text-coral">${t.hard}</span>`;
-  }
-  if (v === 'médio' || v === 'medium' || v === 'medio') {
-    return `<span class="text-[11px] font-bold uppercase tracking-wide text-amber-500">${t.medium}</span>`;
-  }
-  if (v === 'fácil' || v === 'easy' || v === 'facile') {
-    return `<span class="text-[11px] font-bold uppercase tracking-wide text-emeraldBrand">${t.easy}</span>`;
-  }
-  return `<span class="text-[11px] font-bold uppercase tracking-wide text-emeraldBrand">${t.easy}</span>`;
-}
-      
+      if (level === 'hard') return `<span class="text-[11px] font-bold uppercase tracking-wide text-coral">${t.hard}</span>`;
+      if (level === 'medium') return `<span class="text-[11px] font-bold uppercase tracking-wide text-amber-500">${t.medium}</span>`;
+      return `<span class="text-[11px] font-bold uppercase tracking-wide text-emeraldBrand">${t.easy}</span>`;
     }
 
     function applyUiTexts() {
